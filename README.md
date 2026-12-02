@@ -13,3 +13,5 @@ Tampilan menggunakan dark mode sebagai pilihan awal, grid modular, dan navigasi 
 Aset eksternal mencakup Google Sheets, Font Awesome dari cdnjs, serta favicon Google untuk logo institusi berbasis domain. Ketersediaan dan kebijakan cache aset tersebut dikendalikan penyedianya; situs ini tidak menyediakan cache offline atau mengatur header hosting.
 
 Tes browser galeri dengan Chromium Headless Shell: `node tests/browser-gallery.test.js`. Fixture dibuat sementara oleh server tes tanpa mengubah Google Sheets.
+
+Showcase mendukung cover, pencarian, filter kategori, urutan tanggal, dan status dari kolom opsional. Gunakan `CHROMIUM_BIN=/usr/bin/chromium node tests/browser-gallery.test.js` jika executable Headless Shell bawaan tidak tersedia.

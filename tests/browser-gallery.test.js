@@ -28,12 +28,14 @@ const server = http.createServer((req, res) => {
 });
 (async () => {
   await new Promise(r => server.listen(0,'127.0.0.1',r));
-  const chrome = spawn('/usr/lib/chromium/chromium-headless-shell', ['--no-sandbox','--disable-gpu','--remote-debugging-port=0','--remote-allow-origins=*','about:blank'], {stdio:['ignore','ignore','pipe']});
+  const executable = process.env.CHROMIUM_BIN || '/usr/lib/chromium/chromium-headless-shell';
+  const profile = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'portfolio-gallery-'));
+  const chrome = spawn(executable, ['--headless', '--user-data-dir=' + profile, '--no-sandbox','--disable-gpu','--remote-debugging-port=0','--remote-allow-origins=*','about:blank'], {stdio:['ignore','ignore','pipe']});
   try {
-    let output = ''; const wsURL = await new Promise((resolve,reject) => { chrome.stderr.on('data', b => { output += b; const m = output.match(/DevTools listening on (ws:\/\/[^\s]+)/); if (m) resolve(m[1]); }); chrome.on('exit', c => reject(Error(`Chromium exited ${c}: ${output}`))); });
+    let output = ''; const wsURL = await new Promise((resolve,reject) => { chrome.stderr.on('data', b => { output += b; const m = output.match(/DevTools listening on (ws:\/\/[^\s]+)/); if (m) resolve(m[1]); }); chrome.on('error', reject); chrome.on('exit', c => reject(Error(`Chromium exited ${c}: ${output}`))); });
     const port = new URL(wsURL).port;
     const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-    const ws = new WebSocket(targets[0].webSocketDebuggerUrl); await new Promise((resolve,reject) => { ws.onopen=resolve; ws.onerror=reject; });
+    const ws = new WebSocket(targets.find(target => target.url === 'about:blank').webSocketDebuggerUrl); await new Promise((resolve,reject) => { ws.onopen=resolve; ws.onerror=reject; });
     let id=0; const pending = new Map(), errors=[];
     ws.onmessage = event => { const m=JSON.parse(event.data); if(m.id && pending.has(m.id)) { const {resolve,reject}=pending.get(m.id); pending.delete(m.id); m.error ? reject(Error(m.error.message)) : resolve(m.result); } else if (m.method==='Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.text); else if(m.method==='Runtime.consoleAPICalled' && m.params.type==='error') errors.push('console.error'); };
     const send = (method,params={}) => new Promise((resolve,reject) => { const n=++id; pending.set(n,{resolve,reject}); ws.send(JSON.stringify({id:n,method,params})); });
@@ -111,5 +113,5 @@ const server = http.createServer((req, res) => {
     await evalJS(`document.body.classList.remove('dark-mode')`); await screenshot('gallery-mobile-light-fixture.png');
     }
     assert.deepEqual(errors,[]); ws.close(); console.log('Chromium gallery checks passed');
-  } finally { chrome.kill(); server.close(); }
+  } finally { chrome.kill(); server.close(); if (chrome.pid) await new Promise(resolve => chrome.once('close', resolve)); fs.rmSync(profile, {recursive:true, force:true}); }
 })().catch(err => { console.error(err); process.exitCode=1; });

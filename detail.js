@@ -179,15 +179,21 @@ async function loadDetail() {
   const title = byId('judul'), description = byId('deskripsi');
   title.textContent = 'Memuat...'; description.replaceChildren(); byId('tanggal').textContent = '';
   const params = new URLSearchParams(location.search), id = params.get('id');
-  if (!params.has('project') && !/^(0|[1-9]\d*)$/.test(id || '')) { title.textContent = 'ID proyek tidak valid.'; return; }
+  if (!params.has('pid') && !params.has('project') && !/^(0|[1-9]\d*)$/.test(id || '')) { title.textContent = 'ID proyek tidak valid.'; return; }
   try {
-    const rows = await fetchCSV(sheetURL('projects'));
-    if (!rows.some(row => validRow('projects', row))) { title.textContent = 'Belum ada proyek.'; return; }
-    const index = params.has('project') ? projectByTitle(params.get('project'), rows) : projectIndex(id, rows.length);
-    if (index < 0 || !validRow('projects', rows[index]) || (params.has('title') && params.get('title') !== rows[index][0])) { title.textContent = 'Proyek tidak ditemukan atau telah berubah.'; return; }
-    const c = rows[index]; title.textContent = c[0] || ''; description.textContent = c[2] || ''; byId('tanggal').textContent = c[5] ? '📅 ' + c[5] : '';
+    const {header, rows} = await fetchSheet(sheetURL('projects'));
+    const projects = projectRecords(header, rows);
+    if (!projects.length) { title.textContent = 'Belum ada proyek.'; return; }
+    const project = resolveProject(params, projects, rows);
+    if (!project) { title.textContent = 'Proyek tidak ditemukan atau telah berubah.'; return; }
+    const c = project.row;
+    title.textContent = c[0];
+    description.textContent = c[2] || '';
+    byId('tanggal').textContent = c[5] ? '📅 ' + c[5] : '';
+    byId('project-status').textContent = project.status;
+    byId('project-status').hidden = !project.status;
     renderTags(byId('tags'), c[6]);
-    renderGallery((c[3] || '').split('|').map(safeURL).filter(Boolean), c[0] || 'Proyek');
+    renderGallery(project.images, c[0]);
     [[4,'btn-github'],[7,'btn-youtube'],[8,'btn-jurnal']].forEach(([column,button]) => { const url = safeURL(c[column]); if (url) { byId(button).href = url; byId(button).style.display = 'block'; } });
   } catch (_) { title.textContent = 'Data gagal dimuat.'; showRetry(description, loadDetail, ''); }
 }

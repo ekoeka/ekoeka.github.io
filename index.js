@@ -5,9 +5,9 @@ function logo(value) {
   const img = element('img', 'logo-instansi'); img.alt = ''; img.loading = 'lazy'; img.addEventListener('error', () => img.remove()); img.src = /\.(png|jpe?g|svg|webp)(\?|$)/i.test(url) ? url : 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(new URL(url).hostname) + '&sz=128'; return img;
 }
 function external(value, label) { const url = safeURL(value); if (!url) return element('span'); const a = element('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
-function render(type, c, index, uniqueTitle = true) {
+function render(type, c) {
   let n;
-  if (type === 'projects') { n = element('div', 'kartu-proyek'); n.append(element('h3','',c[0]), element('span','',c[5] ? '📅 ' + c[5] : ''), element('p','',c[1]), tags(c[6])); const a = element('a','tombol-buka','Lihat Detail'); a.href = uniqueTitle ? 'detail.html?project=' + encodeURIComponent(c[0]) : 'detail.html?id=' + index + '&title=' + encodeURIComponent(c[0]); n.append(a); }
+
   if (type === 'skills') {
     n = element('div', 'skill-card');
     const icon = element('i', /^[a-zA-Z0-9-]+(?: +[a-zA-Z0-9-]+)*$/.test(c[3] || '') ? c[3] : 'fa-solid fa-code');
@@ -20,6 +20,79 @@ function render(type, c, index, uniqueTitle = true) {
   if (type === 'achievements') { n = element('div','timeline-item'); n.append(element('b','',c[0]),element('br'),element('small','',`${c[1] || ''} (${c[2] || ''})`),element('br'),external(c[3],'Lihat Bukti ↗')); }
   return n;
 }
+function renderProject(project, href) {
+  const {row, status, cover, images} = project;
+  const card = element('article', 'kartu-proyek');
+  const title = element('h3', '', row[0]);
+  const date = element('span', '', row[5] || '');
+  const link = element('a', 'tombol-buka', 'Lihat Detail');
+  link.href = href;
+  const media = element('div', 'project-cover');
+  const fallback = element('span', 'project-cover-placeholder', 'Gambar proyek belum tersedia');
+  media.append(fallback);
+  const sources = [...new Set([cover, ...images].filter(Boolean))];
+  if (sources.length) {
+    const image = element('img');
+    image.alt = 'Gambar proyek ' + row[0];
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('load', () => { fallback.hidden = true; });
+    image.addEventListener('error', () => {
+      const next = sources.shift();
+      if (next) image.src = next;
+      else image.remove();
+    });
+    image.src = sources.shift();
+    media.append(image);
+  }
+  card.append(title, date, element('p', '', row[1]), tags(row[6]), link, media);
+  if (status) card.append(element('span', 'project-status', status));
+  return card;
+}
+
+function showProjects(node, header, rows) {
+  const projects = projectRecords(header, rows);
+  const cards = projects.map(project => ({project, card: renderProject(project, projectHref(project, projects, rows))}));
+  const defaultOrder = (a, b) => projectPriority(a.project.row[0]) - projectPriority(b.project.row[0]) || a.project.index - b.project.index;
+  cards.sort(defaultOrder);
+  const controls = document.getElementById('project-controls');
+  const search = document.getElementById('project-search');
+  const category = document.getElementById('project-category');
+  const sort = document.getElementById('project-sort');
+  const count = document.getElementById('project-count');
+  const option = element('option', '', 'Semua kategori');
+  option.value = '';
+  category.replaceChildren(option);
+  const categories = [...new Set(projects.flatMap(project => project.categories))].sort((a, b) => a.localeCompare(b));
+  for (const value of categories) {
+    const item = element('option', '', value);
+    item.value = value;
+    category.append(item);
+  }
+  const dateValue = item => {
+    const value = item.project.row[5]?.trim();
+    const date = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value || '') ? Date.parse(value) : NaN;
+    return Number.isFinite(date) ? date : -Infinity;
+  };
+  function update() {
+    const query = (search.value || '').trim().toLowerCase();
+    const matches = cards.filter(({project: {row, categories, technologies, status}}) =>
+      (!category.value || categories.includes(category.value)) &&
+      [row[0], row[1], row[6], ...categories, technologies, status].join(' ').toLowerCase().includes(query));
+    if (sort.value === 'date') matches.sort((a, b) => dateValue(b) - dateValue(a) || a.project.index - b.project.index);
+    node.replaceChildren(...(matches.length ? matches.map(item => item.card) : [element('p', '', 'Tidak ada proyek yang cocok.')]));
+    count.textContent = matches.length + ' proyek';
+  }
+  search.oninput = category.onchange = sort.onchange = update;
+  document.getElementById('project-reset').onclick = () => {
+    search.value = category.value = sort.value = '';
+    update();
+    search.focus();
+  };
+  controls.hidden = false;
+  update();
+}
+
 // Only reorder rows already present in the sheet; unknown projects retain their order.
 function projectPriority(title) {
   const name = title.toLowerCase();
@@ -124,15 +197,16 @@ async function load(type, id) {
   try {
     const {header, rows} = await fetchSheet(sheetURL(type));
     const valid = rows.map((row, index) => ({row, index})).filter(({row}) => validRow(type, row));
-    if (type === 'projects') valid.sort((a, b) => projectPriority(a.row[0]) - projectPriority(b.row[0]) || a.index - b.index);
     node.replaceChildren();
     if (!valid.length) { node.textContent = 'Belum ada data.'; return; }
-    if (type === 'skills') {
+    if (type === 'projects') {
+      showProjects(node, header, rows);
+    } else if (type === 'skills') {
       mountSkills(node, valid);
     } else if (type === 'experience') {
       for (const {row} of valid) node.append(renderExperience(row, header));
     } else {
-      for (const {row, index} of valid) node.append(render(type, row, index, type !== 'projects' || projectByTitle(row[0], rows) === index));
+      for (const {row} of valid) node.append(render(type, row));
     }
   } catch (_) { showRetry(node, () => load(type, id)); }
 }

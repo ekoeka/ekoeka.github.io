@@ -40,3 +40,7 @@ Isi URL publik yang sudah diverifikasi di `contacts.js` untuk `cv`, `github`, `l
 ## Experience
 
 Tambahkan header opsional setelah kolom lama: Logo (URL atau domain), Responsibilities, Technologies, Contributions, Achievements, dan Reference URL (HTTP(S)). Biarkan field kosong jika belum tersedia. Deskripsi dan bagian tambahan menerima teks biasa dan baris baru.
+
+## Ekstensi proyek V3
+
+Tambahkan sesudah sembilan kolom lama: Project ID (unik dan permanen), Cover Image (URL), Category (pisahkan dengan `|`), Technologies (teks), dan Status (Completed, In Progress, Prototype, Research, Concept, Archived). Kategori lama tetap tag dan dipakai sebagai fallback filter. Tanggal urut sebaiknya YYYY-MM-DD. URL `?pid=` mengikuti ID, dan URL lama tetap didukung dengan batasan sebelumnya.

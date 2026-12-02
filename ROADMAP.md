@@ -4,6 +4,10 @@
 
 - Timeline Experience memakai accordion, dengan pemetaan header live dan fallback posisi lama. Skills memakai marquee kontinu tanpa peringkat.
 
+## V3 · 04A–04C
+
+- Cover proyek, pencarian dan filter lokal, sortir, status, serta ID opsional tersedia.
+
 ## Phase 01 — Foundation Improvement (selesai secara lokal)
 
 - Parser CSV bersama menangani field berpetik, koma, kutip ganda, multiline, BOM, CRLF, dan menolak CSV yang tidak valid.

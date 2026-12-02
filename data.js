@@ -76,3 +76,36 @@ function validRow(type, row) {
   return Array.isArray(row) && typeof row[required] === 'string' && !!row[required].trim();
 }
 if (typeof module !== 'undefined') module.exports = {parseCSV, parseCSVWithHeader, fetchCSV, fetchSheet, optionalColumns, safeURL, projectIndex, projectByTitle, validRow, sheetURL};
+
+const PROJECT_STATUSES = ['Completed', 'In Progress', 'Prototype', 'Research', 'Concept', 'Archived'];
+function projectRecords(header, rows) {
+  const optional = optionalColumns(header, 9);
+  return rows.map((row, index) => {
+    const category = optional(row, 'Category');
+    const status = optional(row, 'Status').toLowerCase();
+    return {
+      row, index, id: optional(row, 'Project ID'),
+      images: (row[3] || '').split('|').map(safeURL).filter(Boolean),
+      cover: safeURL(optional(row, 'Cover Image')),
+      categories: (category || row[6] || '').split('|').map(value => value.trim()).filter(Boolean),
+      technologies: optional(row, 'Technologies'),
+      status: PROJECT_STATUSES.find(value => value.toLowerCase() === status) || '',
+      optional: name => optional(row, name)
+    };
+  }).filter(project => validRow('projects', project.row));
+}
+function projectHref(project, projects, rows) {
+  const {row, id, index} = project;
+  if (id && projects.filter(item => item.id === id).length === 1) return 'detail.html?pid=' + encodeURIComponent(id);
+  if (projectByTitle(row[0], rows) === index) return 'detail.html?project=' + encodeURIComponent(row[0]);
+  return 'detail.html?id=' + index + '&title=' + encodeURIComponent(row[0]);
+}
+function resolveProject(params, projects, rows) {
+  if (params.has('pid')) {
+    const matches = projects.filter(project => project.id && project.id === params.get('pid'));
+    return matches.length === 1 ? matches[0] : undefined;
+  }
+  const index = params.has('project') ? projectByTitle(params.get('project'), rows) : projectIndex(params.get('id'), rows.length);
+  return projects.find(project => project.index === index && (!params.has('title') || project.row[0] === params.get('title')));
+}
+if (typeof module !== 'undefined') Object.assign(module.exports, {projectRecords, projectHref, resolveProject});

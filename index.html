@@ -34,6 +34,13 @@
 
     <section id="proyek" class="section-block" aria-labelledby="projects-title">
       <div class="section-heading"><div><p class="eyebrow">SELECTED WORK / PROJECTS</p><h2 id="projects-title">Eksplorasi & proyek<span class="accent">.</span></h2></div><p>Ide, eksperimen, dan sistem yang terdokumentasi.</p></div>
+      <div class="project-controls" id="project-controls" hidden>
+        <label>Cari proyek <input id="project-search" type="search"></label>
+        <label>Kategori <select id="project-category"></select></label>
+        <label>Urutkan <select id="project-sort"><option value="">Prioritas</option><option value="date">Tanggal terbaru</option></select></label>
+        <button type="button" id="project-reset">Reset</button>
+        <output id="project-count" aria-live="polite"></output>
+      </div>
       <div id="wadah-proyek" aria-live="polite" class="container-proyek">Memuat proyek...</div>
     </section>
 

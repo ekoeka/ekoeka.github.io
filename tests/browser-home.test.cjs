@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
  let skills=1;
  await page.route('https://docs.google.com/**',r=>{
  const id=new URL(r.request().url()).searchParams.get('gid');
- const csv=id==='1750646490' ? 'Kategori,Nama,Level,Ikon\n'+Array.from({length:skills},(_,i)=>`Embedded,Skill ${i+1},88,fa-solid fa-code\n`).join('') : id==='749679957' ? 'Posisi,Instansi,Tahun,Deskripsi\nContoh fixture,Instansi fixture,2025,Deskripsi fixture\n' : 'header\n';
+ const csv=id==='1750646490' ? 'Kategori,Nama,Level,Ikon\n'+Array.from({length:skills},(_,i)=>`Embedded,Skill ${i+1},88,fa-solid fa-code\n`).join('') : id==='749679957' ? 'Posisi,Instansi,Tahun,Deskripsi\nContoh fixture,Instansi fixture,2025,Deskripsi fixture\n' : id==='0' ? 'title,summary,description,images,github,date,tags,youtube,journal,Project ID,Cover Image,Category,Technologies,Status\nAlpha,Example,Description,,,,Tag,,,alpha,,Electronics,KiCad,Prototype\nBeta,Example,Detail,,,2025-02,Tag,,,beta,,Software,Node,Unknown\n' : 'header\n';
  return r.fulfill({body:csv,headers:{'access-control-allow-origin':'*'}});
  });
  for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[768,1024],[390,844],[360,800]]) {
@@ -42,6 +42,23 @@ const assert=require('node:assert/strict');
  await summary.focus();
  await page.keyboard.press('Enter');
  assert.equal(await summary.evaluate(n=>n.parentNode.open),true);
+ const search=page.locator('#project-search');
+ await search.fill('KICAD');
+ await page.waitForFunction(()=>document.querySelectorAll('.kartu-proyek').length===1);
+ assert.equal(await page.locator('.tombol-buka').getAttribute('href'),'detail.html?pid=alpha');
+ assert.equal(await page.locator('.project-status').textContent(),'Prototype');
+ await search.fill('missing');
+ assert.match(await page.locator('#wadah-proyek').textContent(),/Tidak ada/);
+ await page.locator('#project-reset').click();
+ await page.locator('#project-category').selectOption('Software');
+ assert.equal(await page.locator('.kartu-proyek h3').textContent(),'Beta');
+ await page.locator('#project-reset').click();
+ await page.locator('#project-sort').selectOption('date');
+ assert.equal(await page.locator('.kartu-proyek h3').first().textContent(),'Beta');
+ if(process.env.PROJECT_SHOTS) {
+ await page.setViewportSize({width:1440,height:900});
+ await page.locator('#proyek').screenshot({path:process.env.PROJECT_SHOTS+'/projects-fixture.png'});
+ }
  if(process.env.SHOTS){
  await page.setViewportSize({width:1440,height:900});
  await page.locator('#wadah-experience').locator('..').screenshot({path:process.env.SHOTS+'/experience-fixture.png'});

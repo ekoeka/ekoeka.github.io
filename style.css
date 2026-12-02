@@ -98,3 +98,14 @@ h1,h2,h3,p { margin-top:0; }.hero-main h1 { margin:38px 0 20px; font-size:clamp(
 @media(max-width:800px) { .site-header,.container-pusat,.site-footer { width:min(100% - 36px,1320px); }.has-social-sidebar .site-header,.has-social-sidebar .container-pusat,.has-social-sidebar .site-footer { width:calc(100% - 76px); margin-left:60px; margin-right:16px; }.site-header { min-height:78px; gap:16px; flex-wrap:wrap; padding:15px 0; }.main-nav { order:3; width:100%; margin:0; justify-content:space-between; gap:12px; }.tombol-floating { margin-left:auto; }.hero-grid { grid-template-columns:1fr; }.hero-main { min-height:440px; }.hero-side { min-height:330px; }.container-proyek { grid-template-columns:repeat(2,minmax(0,1fr)); }.section-block { padding-top:72px; }.layout-golden { grid-template-columns:minmax(0,1fr); gap:25px; } }
 @media(max-width:560px) { .sosmed-container { left:8px; width:36px; gap:6px; }.sosmed-container .ikon-sosmed { width:36px; height:36px; font-size:18px; }.sosmed-container::after { height:44px; } .hero-main { min-height:410px; padding:28px; }.hero-main h1 { font-size:clamp(2.6rem,12vw,4rem); }.hero-foot span:last-child { display:none; }.section-heading { align-items:start; flex-direction:column; gap:12px; }.container-proyek,.bento-grid { grid-template-columns:1fr; }.kartu-proyek { min-height:230px; }.site-footer { flex-wrap:wrap; padding:25px 0; }.site-footer > span:last-child { display:none; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }.skill-wrapper { overflow-x:auto; }.skill-track { animation:none; }.skill-track [aria-hidden="true"] { display:none; } }
+.project-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:20px; }
+.project-controls[hidden] { display:none; }
+.project-controls label { display:grid; gap:4px; font-size:.875rem; }
+.project-controls input,.project-controls select,.project-controls button,.skill-toggle { color:var(--text); background:var(--surface-2); border:1px solid var(--line); border-radius:5px; padding:8px; max-width:100%; }
+.project-controls output { align-self:center; color:var(--muted); }
+.project-cover { order:-2; position:relative; display:grid; place-items:center; aspect-ratio:16 / 10; background:var(--surface-2); border:1px solid var(--line); border-radius:5px; margin-bottom:16px; overflow:hidden; }
+.project-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.project-cover-placeholder { padding:10px; text-align:center; color:var(--muted); font-size:.875rem; }
+.project-status { display:inline-block; width:fit-content; color:var(--accent); border:1px solid var(--line); border-radius:4px; padding:2px 6px; margin-bottom:8px; font-size:.75rem; }
+.kartu-proyek .project-status { order:-1; }
+.project-status[hidden] { display:none; }
