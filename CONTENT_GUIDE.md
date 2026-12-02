@@ -9,15 +9,15 @@ Nomor dimulai dari 1. Kosongkan nilai opsional yang belum tersedia; jangan mengi
 | Kategori | Posisi kolom yang digunakan website |
 | --- | --- |
 | Projects | 1 judul; 2 ringkasan; 3 deskripsi detail; 4 URL gambar; 5 URL repositori; 6 tanggal; 7 tag; 8 URL video; 9 URL dokumen. |
-| Skills | 1 kelompok; 2 nama; 3 nilai persentase; 4 kelas ikon Font Awesome. |
+| Skills | 1 kelompok; 2 nama; 3 Level lama (diabaikan); 4 kelas ikon Font Awesome. |
 | Education | 1 periode; 2 institusi; 3 keterangan; 4 URL logo atau domain. |
-| Experience | 1 judul; 2 periode; 3 dan 4 keterangan; 5 URL logo atau domain. |
+| Experience | Header live: Posisi, Instansi, Tahun, Deskripsi. Format lama: 1 judul; 2 periode; 3–4 keterangan; 5 URL logo atau domain. |
 | Achievements | 1 judul; 2 keterangan; 3 tahun/periode; 4 URL bukti. |
 | Courses and Certifications | 1 judul; 2 penyelenggara/keterangan; 3 URL logo atau domain. |
 
 Judul proyek dan nama skill tidak boleh kosong agar tampil. Untuk kategori lain, kolom pertama harus terisi. Nama dan arti header aktual, termasuk apakah kolom pertama Skills memang dimaksudkan untuk kelompok, masih harus dikonfirmasi dengan Eka. Skills berkelompok berdasarkan teks kolom pertama; kosong akan masuk ke “Lainnya”. Urutan kelompok mengikuti kemunculan pertama dalam sheet dan urutan skill mengikuti urutan baris.
 
-Gunakan label kelompok konsisten sesuai isi yang terverifikasi, misalnya **Embedded & IoT**, **Hardware & Electronics**, **AI & Computer Vision**, **Software & Linux**, atau **Control Systems**. Ini usulan label, bukan daftar kompetensi yang telah dibuktikan. Persentase skill hanya digunakan jika Eka menyetujui dasar penilaiannya; nilai kosong saat ini ditampilkan sebagai 0%, dan angka dibatasi 0–100.
+Gunakan label kelompok konsisten sesuai isi yang terverifikasi, misalnya **Embedded & IoT**, **Hardware & Electronics**, **AI & Computer Vision**, **Software & Linux**, atau **Control Systems**. Ini usulan label, bukan daftar kompetensi yang telah dibuktikan.
 
 ## Menulis proyek
 
@@ -36,3 +36,7 @@ Tuliskan status secara akurat jika proyek masih dalam proses. Tag dan URL gambar
 ## Tautan profil dan kontak
 
 Isi URL publik yang sudah diverifikasi di `contacts.js` untuk `cv`, `github`, `linkedin`, dan `contact`; biarkan kosong bila belum tersedia. `contact` harus berupa URL halaman kontak HTTPS/HTTP, bukan alamat email atau `mailto:`. Item kosong dan URL yang tidak valid disembunyikan. Pastikan dokumen CV memang boleh dibagikan secara publik sebelum mengisi URL. Perubahan pada file ini memerlukan commit dan publikasi melalui proses yang disetujui.
+
+## Experience
+
+Tambahkan header opsional setelah kolom lama: Logo (URL atau domain), Responsibilities, Technologies, Contributions, Achievements, dan Reference URL (HTTP(S)). Biarkan field kosong jika belum tersedia. Deskripsi dan bagian tambahan menerima teks biasa dan baris baru.

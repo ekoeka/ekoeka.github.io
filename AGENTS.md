@@ -9,7 +9,7 @@
 - Update `README.md` and `ROADMAP.md` to reflect actual progress, then commit with a clear descriptive message.
 - Push updates directly to `main` and verify the push, unless Eka requests another branch. Report the branch, commit hash, commit URL, test results, and remaining issues.
 - Merge into `main` and deploy without requesting additional approval when needed for Eka's requested work. Never force-push. If a push fails, report the cause and do not claim success.
-- Stop after each phase and wait for review before beginning the next phase.
+- Run checkpoint tests and continue the approved V3 checkpoints after they pass. Record limitations and continue independent work.
 - For implementation tasks, inspect relevant existing code first and describe what was changed and how it was checked. Do not claim checks that were not run.
 - Keep data rendering safe: use DOM text APIs for text and validate URLs before assigning them to links or images.
 - Preserve theme choice, accessible controls, responsive layouts, and loading/error/empty feedback when improving the site.

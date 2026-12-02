@@ -39,7 +39,10 @@
 
     <section id="keahlian" class="section-block" aria-labelledby="skills-title">
       <div class="section-heading"><div><p class="eyebrow">TOOLS / CAPABILITIES</p><h2 id="skills-title">Keahlian teknis<span class="accent">.</span></h2></div><p>Perangkat dan keterampilan dalam proses belajar.</p></div>
-      <div class="skill-wrapper panel" tabindex="0" aria-label="Daftar keahlian"><div id="wadah-skill" aria-live="polite" class="skill-track">Memuat keahlian...</div></div>
+      <div class="skill-wrapper panel">
+        <button type="button" class="skill-toggle" id="skills-toggle" aria-controls="wadah-skill" hidden>Jeda animasi</button>
+        <div id="skills-viewport" class="skills-viewport" tabindex="0" aria-label="Daftar keahlian"><div id="wadah-skill" aria-live="polite" class="skill-track">Memuat keahlian...</div></div>
+      </div>
     </section>
 
     <section id="perjalanan" class="section-block" aria-labelledby="journey-title">

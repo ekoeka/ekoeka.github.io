@@ -6,10 +6,10 @@ function sheetURL(type) {
   return SHEET_BASE + SHEET_IDS[type] + '&single=true&output=csv';
 }
 
-function parseCSV(input) {
+function parseCSVWithHeader(input) {
   if (typeof input !== 'string') throw new Error('CSV input must be text');
   const source = input.replace(/^\uFEFF/, '');
-  if (!source.trim()) return [];
+  if (!source.trim()) return {header: [], rows: []};
   const rows = []; let row = [], field = '', quoted = false, closed = false;
   for (let i = 0; i < source.length; i++) {
     const ch = source[i];
@@ -30,19 +30,32 @@ function parseCSV(input) {
   }
   if (quoted) throw new Error('Malformed CSV: unclosed quoted field');
   row.push(field); if (row.some(value => value !== '')) rows.push(row);
-  if (!rows.length) return [];
+  if (!rows.length) return {header: [], rows: []};
   const width = rows[0].length;
   if (rows.some(value => value.length !== width)) throw new Error('Malformed CSV: inconsistent column count');
-  return rows.slice(1);
+  return {header: rows[0], rows: rows.slice(1)};
 }
 
 
-async function fetchCSV(url, timeout = 10000) {
+function parseCSV(input) { return parseCSVWithHeader(input).rows; }
+
+function optionalColumns(header, offset) {
+  const names = header.slice(offset).map(name => name.trim().toLowerCase());
+  return (row, name) => {
+    const key = name.toLowerCase();
+    const index = names.indexOf(key);
+    return index < 0 || index !== names.lastIndexOf(key) ? "" : (row[offset + index] || "").trim();
+  };
+}
+
+async function fetchSheet(url, timeout = 10000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
-  try { const response = await fetch(url, {signal: controller.signal}); if (!response.ok) throw new Error('HTTP ' + response.status); return parseCSV(await response.text()); }
+  try { const response = await fetch(url, {signal: controller.signal}); if (!response.ok) throw new Error('HTTP ' + response.status); return parseCSVWithHeader(await response.text()); }
   finally { clearTimeout(timer); }
 }
+async function fetchCSV(url, timeout) { return (await fetchSheet(url, timeout)).rows; }
+
 function safeURL(value) {
   if (!value || !value.trim()) return '';
   try { const url = new URL(value.trim()); return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : ''; } catch (_) { return ''; }
@@ -62,4 +75,4 @@ function validRow(type, row) {
   const required = type === 'skills' ? 1 : 0;
   return Array.isArray(row) && typeof row[required] === 'string' && !!row[required].trim();
 }
-if (typeof module !== 'undefined') module.exports = {parseCSV, fetchCSV, safeURL, projectIndex, projectByTitle, validRow, sheetURL};
+if (typeof module !== 'undefined') module.exports = {parseCSV, parseCSVWithHeader, fetchCSV, fetchSheet, optionalColumns, safeURL, projectIndex, projectByTitle, validRow, sheetURL};

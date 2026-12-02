@@ -2,7 +2,7 @@
 
 ## Owner and purpose
 
-Eka is an Electrical Engineering student at Telkom University, interested in embedded systems, IoT, FPGA, AI, computer vision, control systems, electronics, software development, and Linux. This site is an existing portfolio, not a greenfield project.
+Eka is an Electrical Engineering student at Telkom University, interested in embedded systems, IoT, FPGA, AI, computer vision, control systems, electronics, software development, Linux, and system engineering. The site also documents research, learning, career development, and engineering experiments. This site is an existing portfolio, not a greenfield project.
 
 ## Current technical direction
 

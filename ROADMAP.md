@@ -1,5 +1,9 @@
 # Roadmap
 
+## V3 · 03A–03B
+
+- Timeline Experience memakai accordion, dengan pemetaan header live dan fallback posisi lama. Skills memakai marquee kontinu tanpa peringkat.
+
 ## Phase 01 — Foundation Improvement (selesai secara lokal)
 
 - Parser CSV bersama menangani field berpetik, koma, kutip ganda, multiline, BOM, CRLF, dan menolak CSV yang tidak valid.
@@ -13,20 +17,20 @@
 - Helper DOM untuk teks, tag, dan retry digunakan kedua halaman; konfigurasi sheet dan tema tetap terpusat.
 - Aturan mobile digabungkan dan warna latar masuk ke variabel tema tanpa mengubah breakpoint.
 - Tes regresi dengan DOM simulasi ditambahkan; verifikasi browser dan Sheets live masih diperlukan.
-- Push GitHub pending; tidak ada deployment.
+- Baseline tersedia di main dan GitHub Pages.
 
 ## Phase 03 — UI/UX Redesign (implementasi lokal)
 
 - Hero, navigasi, kartu bento, showcase proyek, dan detail diperbarui dengan gaya engineering gelap serta mode terang.
 - Urutan prioritas diterapkan hanya pada judul proyek yang cocok dalam Sheets; data atau klaim proyek tidak ditambahkan.
-- Tes regresi lokal lulus. Verifikasi visual browser ditunda karena ruang penyimpanan VM terbatas dan Chromium tidak tersedia; data Sheets live juga belum diverifikasi. Push pending, tanpa deployment.
+- Tes regresi lokal lulus. Verifikasi visual browser ditunda karena ruang penyimpanan VM terbatas dan Chromium tidak tersedia; data Sheets live juga belum diverifikasi. Baseline tersedia di main dan GitHub Pages.
 
 ## Phase 04 — Content Management (implementasi lokal)
 
 - Keahlian dikelompokkan menggunakan kolom pertama Skills yang sudah ada; arti header aktual masih perlu diverifikasi.
 - Panduan konten memetakan kolom yang dibaca kode dan menyediakan template proyek tanpa mengisi klaim.
 - Konfigurasi tautan CV, GitHub, LinkedIn, dan kontak disiapkan; tautan kosong disembunyikan sampai diverifikasi.
-- Konten dan struktur Sheets tidak diubah. Push pending.
+- Konten dan struktur Sheets tidak diubah. Baseline tersedia di main.
 
 ## Revisi UI — Identitas sidebar sosial
 
@@ -57,4 +61,4 @@
 
 ## Phase 07 — Cloudflare & Custom Domain Deployment
 
-- Rencanakan hosting, DNS, domain kustom, TLS, dan migrasi setelah disetujui. Belum ada deployment.
+- GitHub Pages melayani situs. Domain Eka memakai forwarding ke GitHub Pages.
