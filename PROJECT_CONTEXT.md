@@ -8,7 +8,7 @@ Eka is an Electrical Engineering student at Telkom University, interested in emb
 
 - Static site using HTML, CSS, and vanilla JavaScript.
 - `index.html` lists portfolio sections; `detail.html` presents project details.
-- Google Sheets published as CSV is intended to remain the editable content source. The first Skills column is used as a display group; its actual sheet header and intent still need verification.
+- Google Sheets published as CSV is intended to remain the editable content source. The published Skills header names the first column Kategori, and it is used as the display group.
 - Six sheets/categories: Projects, Education, Skills, Experience, Achievements, Courses and Certifications.
 - Font Awesome is loaded from CDN.
 - Preserve the original fixed lower-left social sidebar: GitHub, LinkedIn and email icons above a vertical line. Match light/dark themes, reserve room on mobile, and leave unverified destinations inactive.
@@ -23,6 +23,6 @@ CNN_FPGA-26; 2-DOF solar tracker; Smart Plant IoT (described as a final project 
 
 Do not replace the framework, remove working features, change spreadsheet URLs or columns, fabricate portfolio facts, expose unnecessary personal information, or force-push. Keep dependencies minimal and make staged changes.
 
-## Audit scope and uncertainty
+## Publication and verification
 
-The audit inspected the four tracked-looking root files visible in the workspace: `index.html`, `detail.html`, `style.css`, and `README.md`. No live browser, spreadsheet contents, deployment configuration, or repository history was verified. The published CSV URLs and their current sheet schemas are present in source, but fetch availability and actual header/row contents remain unverified.
+The public baseline runs on GitHub Pages. Eka's domain forwards to it. V3 keeps the same published CSV links and recognizes the live Experience headers while preserving the earlier positional fallback. Release notes and testing limitations are tracked in ROADMAP.md.

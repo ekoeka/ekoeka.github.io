@@ -30,6 +30,8 @@ document.querySelectorAll('[data-contact]').forEach(link => {
   link.hidden = false;
   if (link.hasAttribute('aria-disabled')) {
     link.removeAttribute('aria-disabled');
+    link.removeAttribute('role');
+    link.removeAttribute('data-i18n-aria-label');
     link.setAttribute('aria-label', link.dataset.contact === 'contact' ? 'Email' : 'LinkedIn');
   }
 });

@@ -1,6 +1,6 @@
 # Panduan pengelolaan konten
 
-Panduan ini menjelaskan posisi kolom yang **dibaca kode saat ini**, bukan nama header yang sudah diverifikasi di Google Sheets. Jangan menambah, menghapus, atau memindahkan kolom tanpa persetujuan Eka. Baris pertama dianggap header dan tidak ditampilkan. Periksa sheet asli sebelum mengubah konten, lalu periksa CSV terbitan dan pratinjau website. Perubahan di sheet tidak dilakukan oleh fase ini.
+Gunakan enam tab sumber di bawah. Baris pertama adalah header. Pertahankan posisi kolom lama dan tambahkan kolom opsional setelahnya. Setelah memperbarui konten, periksa CSV terbitan dan pratinjau website.
 
 ## Pemetaan posisi kolom
 
@@ -15,7 +15,7 @@ Nomor dimulai dari 1. Kosongkan nilai opsional yang belum tersedia; jangan mengi
 | Achievements | 1 judul; 2 keterangan; 3 tahun/periode; 4 URL bukti. |
 | Courses and Certifications | 1 judul; 2 penyelenggara/keterangan; 3 URL logo atau domain. |
 
-Judul proyek dan nama skill tidak boleh kosong agar tampil. Untuk kategori lain, kolom pertama harus terisi. Nama dan arti header aktual, termasuk apakah kolom pertama Skills memang dimaksudkan untuk kelompok, masih harus dikonfirmasi dengan Eka. Skills berkelompok berdasarkan teks kolom pertama; kosong akan masuk ke “Lainnya”. Urutan kelompok mengikuti kemunculan pertama dalam sheet dan urutan skill mengikuti urutan baris.
+Judul proyek dan nama skill tidak boleh kosong agar tampil. Untuk kategori lain, kolom pertama harus terisi. Skills berkelompok berdasarkan teks kolom pertama; kosong akan masuk ke “Lainnya”. Urutan kelompok mengikuti kemunculan pertama dalam sheet dan urutan skill mengikuti urutan baris.
 
 Gunakan label kelompok konsisten sesuai isi yang terverifikasi, misalnya **Embedded & IoT**, **Hardware & Electronics**, **AI & Computer Vision**, **Software & Linux**, atau **Control Systems**. Ini usulan label, bukan daftar kompetensi yang telah dibuktikan.
 
@@ -35,7 +35,7 @@ Tuliskan status secara akurat jika proyek masih dalam proses. Tag dan URL gambar
 
 ## Tautan profil dan kontak
 
-Isi URL publik yang sudah diverifikasi di `contacts.js` untuk `cv`, `github`, `linkedin`, dan `contact`; biarkan kosong bila belum tersedia. `contact` harus berupa URL halaman kontak HTTPS/HTTP, bukan alamat email atau `mailto:`. Item kosong dan URL yang tidak valid disembunyikan. Pastikan dokumen CV memang boleh dibagikan secara publik sebelum mengisi URL. Perubahan pada file ini memerlukan commit dan publikasi melalui proses yang disetujui.
+Isi tujuan publik yang sudah diverifikasi di `contacts.js`. Field `contact` menerima URL halaman kontak HTTP(S), sedangkan field `email` menerima alamat email. Ikon sidebar LinkedIn dan email tetap terlihat dalam keadaan nonaktif selama tujuannya kosong. Pastikan dokumen CV memang boleh dibagikan secara publik sebelum mengisi URL. Perubahan pada file ini memerlukan commit dan publikasi melalui proses yang disetujui.
 
 ## Experience
 
@@ -72,3 +72,11 @@ Tambahkan `cover` dan `coverAlt` bila tersedia. `lang` dapat bernilai `id` atau 
 ## Bahasa kedua
 
 UI dipelihara di `i18n.js`. Tambahkan kolom opsional English Title, English Summary, dan English Description setelah kolom lama Projects, serta English Description pada Experience. Kosongkan sel bila salinan Inggris belum tersedia. Gunakan bahasa sumber untuk judul dan ID yang membentuk tautan.
+
+
+## Memperbarui dan menerbitkan CSV
+
+- Isi baris berikutnya pada tab terkait. Untuk proyek, isi judul, ringkasan, dan bila tersedia deskripsi, tanggal ISO, tag dan gambar. Tautan gambar harus dapat diakses publik dan mengarah ke gambar, misalnya `https://example.com/diagram.png` sebagai contoh format. Pisahkan banyak tag atau URL gambar dengan `|`.
+- Di Google Sheets, buka **File → Bagikan → Publikasikan ke web**. Pilih tab yang bersangkutan dan format **CSV**. Gunakan publikasi tab yang sudah ada agar URL dan GID tetap sama. Periksa opsi publikasi ulang otomatis.
+- Buka URL CSV yang dipakai `data.js`. Pastikan kolom baru muncul setelah kolom lama dan data tersedia sebelum memeriksa halaman situs. Perubahan pada sheet yang sudah terbit akan terlihat setelah Google memperbarui CSV dan browser memuat ulang halaman.
+- Header terbitan yang dikonfirmasi untuk Skills adalah `Kategori, Nama, Level, Ikon`. Untuk Education, header terbitan adalah `Tahun, Jurusan, Instansi, Logo` dan dua field tengah tetap ditampilkan sesuai posisi. Achievements memakai `Nama Penghargaan, Penyelenggara, Tahun, Link Sertifikat`. Courses memakai `Nama Course, Instansi, Kolom Logo (Isi Website Saja)`.

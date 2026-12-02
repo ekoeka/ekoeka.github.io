@@ -79,7 +79,8 @@ function build() {
 <title>${escape(a.title)} | Engineering Journal</title><meta name="description" content="${escape(a.summary)}">
 <link rel="canonical" href="${canonicalURL}"><link rel="icon" href="favicon.svg">
 <meta property="og:title" content="${escape(a.title)}"><meta property="og:description" content="${escape(a.summary)}"><meta property="og:type" content="article"><meta property="og:url" content="${canonicalURL}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${escape(a.cover ? new URL(a.cover, canonical).href : canonical + 'social-card.png')}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head>
 <body class="has-social-sidebar">${header}
 <main class="container-pusat"><a href="journal.html" data-i18n="Kembali ke Journal">Kembali ke Journal</a>

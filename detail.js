@@ -127,6 +127,8 @@ async function loadDetail() {
     const project = resolveProject(params, projects, rows);
     if (!project) { uiText(title, 'Proyek tidak ditemukan atau telah berubah.'); return; }
     const c = project.row;
+    const canonical = document.querySelector?.('link[rel=canonical]');
+    if (canonical) canonical.href = new URL(projectHref(project, projects, rows), canonical.href).href;
     delete title.dataset.i18n;
     bilingualContent(title, c[0], project.optional('English Title'));
     bilingualContent(description, c[2] || '', project.optional('English Description'));

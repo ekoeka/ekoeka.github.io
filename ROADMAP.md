@@ -74,3 +74,10 @@
 ## Phase 07 — Cloudflare & Custom Domain Deployment
 
 - GitHub Pages melayani situs. Domain Eka memakai forwarding ke GitHub Pages.
+
+## V3 · 05D–07
+
+- Metadata SEO, favicon, kartu sosial, robots.txt dan sitemap tersedia. Canonical memakai host GitHub Pages sesuai forwarding.
+- Unit dan regresi lulus. Chromium menguji galeri, pencarian, accordion, marquee, lightbox sertifikat, bahasa, About, GitHub fallback dan Journal dengan fixture.
+- Audit otomatis axe pada homepage, About, Journal dan detail lulus untuk aturan WCAG A/AA yang diaktifkan pada kedua tema. Pemeriksaan manual dengan pembaca layar dan performa lapangan belum dilakukan.
+- Journal terbit kosong sampai artikel publik ditambahkan. Foto, email publik, tautan LinkedIn dan CV menunggu data yang dikonfirmasi.

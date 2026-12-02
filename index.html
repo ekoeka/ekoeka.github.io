@@ -4,15 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eka — Electrical Engineering Portfolio</title>
-  <meta name="description" content="Portofolio Eka: eksplorasi embedded systems, IoT, dan teknologi rekayasa.">
+  <meta name="description" content="Portofolio Eka mengenai embedded systems, IoT, FPGA, dan teknologi rekayasa.">
+  <link rel="canonical" href="https://ekoeka.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Eka — Electrical Engineering Portfolio">
+  <meta property="og:description" content="Portofolio Eka mengenai embedded systems, IoT, FPGA, dan teknologi rekayasa.">
+  <meta property="og:url" content="https://ekoeka.github.io/">
+  <meta property="og:image" content="https://ekoeka.github.io/social-card.png">
+  <meta property="og:image:alt" content="Eka — Electrical Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="has-social-sidebar">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Eka, beranda" data-i18n-aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
-    <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="Navigasi utama"><a href="index.html" aria-current="page" data-i18n="Beranda">Beranda</a><a href="#proyek" data-i18n="Proyek">Proyek</a><a href="about.html" data-i18n="Tentang">Tentang</a><a href="#keahlian" data-i18n="Keahlian">Keahlian</a><a href="#perjalanan" data-i18n="Perjalanan">Perjalanan</a><a href="journal.html">Journal</a></nav>
-    <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" data-i18n-aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span data-i18n="Tema">Tema</span></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="Navigasi utama"><a href="index.html" aria-current="page" data-i18n="Beranda">Beranda</a><a href="#proyek" data-i18n="Proyek">Proyek</a><a href="about.html" data-i18n="Tentang">Tentang</a><a href="#keahlian" data-i18n="Keahlian">Keahlian</a><a href="#perjalanan" data-i18n="Perjalanan">Perjalanan</a><a href="journal.html" data-i18n="Jurnal">Jurnal</a></nav>
+    <button type="button" id="theme-toggle" class="tombol-floating" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span data-i18n="Tema">Tema</span></button>
     <label class="language-choice"><span class="sr-only">Bahasa / Language</span><select id="language-select"><option value="id">ID</option><option value="en">EN</option></select></label>
   </header>
 
@@ -63,15 +72,15 @@
       </div>
     </section>
     <section id="github-activity" class="section-block" aria-labelledby="github-activity-title">
-      <h2 id="github-activity-title">GitHub Activity</h2>
+      <h2 id="github-activity-title" data-i18n="Aktivitas GitHub">Aktivitas GitHub</h2>
       <p><a data-contact="github" href="https://github.com/ekoeka" data-i18n="Lihat profil GitHub" target="_blank" rel="noopener noreferrer">Lihat profil GitHub</a></p>
       <div id="github-repositories" class="container-proyek" aria-live="polite"></div>
     </section>
   </main>
-  <nav class="sosmed-container" aria-label="Media sosial dan kontak">
+  <nav class="sosmed-container" aria-label="Media sosial dan kontak" data-i18n-aria-label="Media sosial dan kontak">
     <a data-contact="github" class="ikon-sosmed" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" data-i18n-aria-label="LinkedIn (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" data-i18n-aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" data-i18n-aria-label="LinkedIn (belum tersedia)" aria-disabled="true" role="link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" data-i18n-aria-label="Email (belum tersedia)" aria-disabled="true" role="link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
   </nav>
   <footer class="site-footer"><span>EK<span class="accent">.</span> / ENGINEERING PORTFOLIO</span><a hidden data-contact="cv" class="ikon-sosmed" aria-label="CV" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a><span>BUILT FOR EXPLORATION</span></footer>
     <dialog id="image-lightbox" class="image-lightbox" aria-label="Penampil gambar proyek" data-i18n-aria-label="Penampil gambar proyek">

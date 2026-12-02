@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="Engineering Journal — Eka">Engineering Journal — Eka</title>
   <meta name="description" content="Catatan pembelajaran dan eksperimen teknik Eka.">
+  <link rel="canonical" href="https://ekoeka.github.io/journal.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Journal — Eka">
+  <meta property="og:description" content="Catatan pembelajaran dan eksperimen teknik Eka.">
+  <meta property="og:url" content="https://ekoeka.github.io/journal.html">
+  <meta property="og:image" content="https://ekoeka.github.io/social-card.png">
+  <meta property="og:image:alt" content="Eka — Electrical Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="has-social-sidebar">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Eka, beranda" data-i18n-aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
-    <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="Navigasi utama"><a href="index.html" data-i18n="Beranda">Beranda</a><a href="index.html#proyek" data-i18n="Proyek">Proyek</a><a href="about.html" data-i18n="Tentang">Tentang</a><a href="index.html#keahlian" data-i18n="Keahlian">Keahlian</a><a href="index.html#perjalanan" data-i18n="Perjalanan">Perjalanan</a><a href="journal.html" aria-current="page">Journal</a></nav>
-    <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" data-i18n-aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span data-i18n="Tema">Tema</span></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="Navigasi utama"><a href="index.html" data-i18n="Beranda">Beranda</a><a href="index.html#proyek" data-i18n="Proyek">Proyek</a><a href="about.html" data-i18n="Tentang">Tentang</a><a href="index.html#keahlian" data-i18n="Keahlian">Keahlian</a><a href="index.html#perjalanan" data-i18n="Perjalanan">Perjalanan</a><a href="journal.html" aria-current="page" data-i18n="Jurnal">Jurnal</a></nav>
+    <button type="button" id="theme-toggle" class="tombol-floating" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span data-i18n="Tema">Tema</span></button>
     <label class="language-choice"><span class="sr-only">Bahasa / Language</span><select id="language-select"><option value="id">ID</option><option value="en">EN</option></select></label>
   </header>
   <main class="container-pusat">
@@ -29,10 +38,10 @@
   </div>
   <p id="journal-empty" role="status">Belum ada artikel.</p>
 </main>
-  <nav class="sosmed-container" aria-label="Media sosial dan kontak">
+  <nav class="sosmed-container" aria-label="Media sosial dan kontak" data-i18n-aria-label="Media sosial dan kontak">
     <a data-contact="github" class="ikon-sosmed" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" data-i18n-aria-label="LinkedIn (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" data-i18n-aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" data-i18n-aria-label="LinkedIn (belum tersedia)" aria-disabled="true" role="link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" data-i18n-aria-label="Email (belum tersedia)" aria-disabled="true" role="link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
   </nav>
 <script src="i18n.js"></script><script src="theme.js"></script><script src="data.js"></script><script src="contacts.js"></script><script src="ui.js"></script><script src="journal.js"></script>
 </body>

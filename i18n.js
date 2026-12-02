@@ -1,4 +1,8 @@
 const ENGLISH = {
+  "Jurnal": "Journal",
+  "Aktivitas GitHub": "GitHub Activity",
+  "Media sosial dan kontak": "Social links and contact",
+  "Detail Proyek — Eka": "Project detail — Eka",
   "Repositori GitHub": "GitHub repository",
   "Tonton demo": "Watch demo",
   "Baca dokumen": "Read document",
@@ -115,7 +119,7 @@ const ENGLISH = {
 };
 let portfolioLanguage = 'id';
 try { if (localStorage.getItem('portfolio-language') === 'en') portfolioLanguage = 'en'; } catch (_) {}
-function t(value) { return portfolioLanguage === 'en' ? ENGLISH[value] || value : value; }
+function t(value) { return portfolioLanguage === 'en' ? (Object.hasOwn(ENGLISH, value) ? ENGLISH[value] : value) : value; }
 function applyLanguage() {
   document.documentElement.lang = portfolioLanguage;
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });

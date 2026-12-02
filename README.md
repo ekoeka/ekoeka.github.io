@@ -19,3 +19,8 @@ Showcase mendukung cover, pencarian, filter kategori, urutan tanggal, dan status
 Halaman About menggunakan sorotan dari sheet proyek dan pendidikan. Sertifikasi dengan gambar memakai lightbox yang sama dengan galeri proyek. CV, email, profil tambahan, dan foto menerima konfigurasi yang terverifikasi.
 
 Untuk pengembangan V3, gunakan `npm ci`, `npm run build`, dan `npm test`. Build menerbitkan indeks dan halaman Journal dari Markdown lokal serta memperbarui sitemap. GitHub Pages menyajikan hasil statis yang sudah di-commit. Jalankan server lokal pada port 8123 dan `node tests/browser-home.test.cjs` untuk browser homepage, Experience, Skills, Projects, About, sertifikat dan bahasa. `PORTFOLIO_TEST_URL` dan `CHROMIUM_BIN` dapat disetel sesuai lingkungan.
+
+
+## Publikasi
+
+GitHub Pages menyajikan berkas statis dari branch `main`. Commit hasil `npm run build` saat memperbarui Journal. Situs utama berada di `https://ekoeka.github.io/`. Domain `https://ekahernandaf.tech` memakai forwarding sehingga browser berpindah ke host GitHub Pages. Custom domain langsung akan melayani halaman dengan nama domain itu sendiri dan memerlukan konfigurasi DNS dan GitHub Pages. Canonical mengikuti host yang menyajikan halaman. Proyek dinamis menggunakan metadata sosial umum pada HTML awal dan canonical spesifik setelah browser menyelesaikan resolusi proyek.
