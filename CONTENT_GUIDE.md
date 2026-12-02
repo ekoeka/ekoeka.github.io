@@ -48,3 +48,27 @@ Tambahkan sesudah sembilan kolom lama: Project ID (unik dan permanen), Cover Ima
 ## Sertifikasi, foto, dan CV
 
 Tambahkan Issue Date, Credential ID, Credential URL, Certificate Image, dan Description setelah kolom lama Courses atau Achievements. Achievements juga menerima Logo (URL atau domain). Periksa izin publikasi ID dan gambar sebelum mengisi. Isi URL foto publik yang dikonfirmasi di `profile.js`. Di `contacts.js`, isi `email` dengan satu alamat publik, `professional` dengan URL profil, `cv` dengan URL atau path PDF lokal, dan `cvDownload` jika penyedia memiliki URL unduhan langsung. Pengaturan kosong mengikuti tampilan bawaan.
+
+## Engineering Journal
+
+Simpan catatan Obsidian sebagai Markdown standar di `journal-content`, dengan nama berkas seperti `nama-artikel.md`. Pakai heading, fenced code blocks, tabel, dan tautan Markdown standar. Gunakan URL HTTPS atau path dari akar situs seperti `/journal-assets/diagram.png` untuk lampiran. Ekspor wiki link dan embed khusus Obsidian ke tautan Markdown standar. Halaman hasil build dibuat dengan `npm ci` lalu `npm run build`. Commit sumber dan hasil build. `draft: true` mengecualikan artikel dari daftar, halaman terbit, dan sitemap. Simpan catatan privat di luar repositori publik, termasuk jika berstatus draft.
+
+Contoh format metadata yang dapat disalin ke catatan baru:
+
+```yaml
+---
+title: ""
+summary: ""
+date: "YYYY-MM-DD"
+category: ""
+tags: []
+lang: id
+draft: true
+---
+```
+
+Tambahkan `cover` dan `coverAlt` bila tersedia. `lang` dapat bernilai `id` atau `en`.
+
+## Bahasa kedua
+
+UI dipelihara di `i18n.js`. Tambahkan kolom opsional English Title, English Summary, dan English Description setelah kolom lama Projects, serta English Description pada Experience. Kosongkan sel bila salinan Inggris belum tersedia. Gunakan bahasa sumber untuk judul dan ID yang membentuk tautan.

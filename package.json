@@ -1,0 +1,13 @@
+{
+  "name": "eka-engineering-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-journal.cjs",
+    "test": "node --test tests/contacts.test.js tests/csv.test.js tests/pages.test.js tests/theme.test.js tests/journal.test.js"
+  },
+  "devDependencies": {
+    "markdown-it": "15.0.3",
+    "playwright-core": "1.65.2",
+    "yaml": "2.9.1"
+  }
+}

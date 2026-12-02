@@ -12,6 +12,10 @@
 
 - Kartu kredensial, lightbox bersama, About, serta konfigurasi foto, CV dan kontak tersedia.
 
+## V3 · 05A–05C
+
+- GitHub Activity publik dengan fallback, generator Journal Markdown, dan UI dwibahasa dengan pilihan tersimpan tersedia. Journal produksi menunggu artikel dari Eka.
+
 ## Phase 01 — Foundation Improvement (selesai secara lokal)
 
 - Parser CSV bersama menangani field berpetik, koma, kutip ganda, multiline, BOM, CRLF, dan menolak CSV yang tidak valid.

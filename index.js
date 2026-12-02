@@ -27,12 +27,15 @@ function render(type, c) {
 function renderProject(project, href) {
   const {row, status, cover, images} = project;
   const card = element('article', 'kartu-proyek');
-  const title = element('h3', '', row[0]);
+  const title = element('h3');
+  bilingualContent(title, row[0], project.optional('English Title'));
+  const summary = element('p');
+  bilingualContent(summary, row[1] || '', project.optional('English Summary'));
   const date = element('span', '', row[5] || '');
-  const link = element('a', 'tombol-buka', 'Lihat Detail');
+  const link = uiText(element('a', 'tombol-buka'), 'Lihat Detail');
   link.href = href;
   const media = element('div', 'project-cover');
-  const fallback = element('span', 'project-cover-placeholder', 'Gambar proyek belum tersedia');
+  const fallback = uiText(element('span', 'project-cover-placeholder'), 'Gambar proyek belum tersedia');
   media.append(fallback);
   const sources = [...new Set([cover, ...images].filter(Boolean))];
   if (sources.length) {
@@ -49,7 +52,7 @@ function renderProject(project, href) {
     image.src = sources.shift();
     media.append(image);
   }
-  card.append(title, date, element('p', '', row[1]), tags(row[6]), link, media);
+  card.append(title, date, summary, tags(row[6]), link, media);
   if (status) card.append(element('span', 'project-status', status));
   return card;
 }
@@ -68,7 +71,7 @@ function showProjects(node, header, rows) {
   const category = document.getElementById('project-category');
   const sort = document.getElementById('project-sort');
   const count = document.getElementById('project-count');
-  const option = element('option', '', 'Semua kategori');
+  const option = uiText(element('option'), 'Semua kategori');
   option.value = '';
   category.replaceChildren(option);
   const categories = [...new Set(projects.flatMap(project => project.categories))].sort((a, b) => a.localeCompare(b));
@@ -84,14 +87,17 @@ function showProjects(node, header, rows) {
   };
   function update() {
     const query = (search.value || '').trim().toLowerCase();
-    const matches = cards.filter(({project: {row, categories, technologies, status}}) =>
-      (!category.value || categories.includes(category.value)) &&
-      [row[0], row[1], row[6], ...categories, technologies, status].join(' ').toLowerCase().includes(query));
+    const matches = cards.filter(({project}) => {
+      const {row, categories, technologies, status} = project;
+      return (!category.value || categories.includes(category.value)) &&
+      [row[0], row[1], row[6], project.optional('English Title'), project.optional('English Summary'), ...categories, technologies, status].join(' ').toLowerCase().includes(query);
+    });
     if (sort.value === 'date') matches.sort((a, b) => dateValue(b) - dateValue(a) || a.project.index - b.project.index);
-    node.replaceChildren(...(matches.length ? matches.map(item => item.card) : [element('p', '', 'Tidak ada proyek yang cocok.')]));
-    count.textContent = matches.length + ' proyek';
+    node.replaceChildren(...(matches.length ? matches.map(item => item.card) : [uiText(element('p', ''), 'Tidak ada proyek yang cocok.')]));
+    count.textContent = matches.length + ' ' + t('proyek');
   }
   search.oninput = category.onchange = sort.onchange = update;
+  document.addEventListener('portfolio-language', () => { count.textContent = node.querySelectorAll('.kartu-proyek').length + ' ' + t('proyek'); });
   document.getElementById('project-reset').onclick = () => {
     search.value = category.value = sort.value = '';
     update();
@@ -136,11 +142,11 @@ function renderCredential(type, row, header) {
   summary.append(chevron);
   const body = element('div', 'disclosure-body');
   if (description) body.append(element('p', '', description));
-  if (id) body.append(element('p', '', 'ID kredensial: ' + id));
-  if (evidence) body.append(external(evidence, 'Lihat bukti'));
-  if (verification && verification !== evidence) body.append(external(verification, 'Verifikasi kredensial'));
+  if (id) body.append(element('p', '', t('ID kredensial: ') + id));
+  if (evidence) body.append(uiText(external(evidence), 'Lihat bukti'));
+  if (verification && verification !== evidence) body.append(uiText(external(verification), 'Verifikasi kredensial'));
   if (image) {
-    const open = element('button', 'skill-toggle', 'Lihat sertifikat');
+    const open = uiText(element('button', 'skill-toggle'), 'Lihat sertifikat');
     open.type = 'button';
     open.onclick = () => {
       credentialViewer?.dispose();
@@ -168,13 +174,20 @@ function renderExperience(row, header) {
   summary.append(logo(extra(row, 'Logo') || (live ? '' : row[4])), heading, chevron);
   const body = element('div', 'disclosure-body');
   const content = live ? [row[3]] : row.slice(2, 4);
-  content.filter(value => value?.trim()).forEach(value => body.append(element('p', '', value)));
+  content.forEach((value, i) => {
+    const english = i === content.length - 1 ? extra(row, 'English Description') : '';
+    if (value?.trim() || english) {
+      const paragraph = element('p');
+      bilingualContent(paragraph, value || '', english);
+      body.append(paragraph);
+    }
+  });
   for (const [name, label] of [['Responsibilities', 'Tanggung jawab'], ['Technologies', 'Teknologi'], ['Contributions', 'Kontribusi'], ['Achievements', 'Pencapaian']]) {
     const value = extra(row, name);
-    if (value) body.append(element('strong', '', label), element('p', '', value));
+    if (value) body.append(uiText(element('strong'), label), element('p', '', value));
   }
   const reference = safeURL(extra(row, 'Reference URL'));
-  if (reference) body.append(external(reference, 'Lihat referensi'));
+  if (reference) body.append(uiText(external(reference), 'Lihat referensi'));
   details.append(summary, body);
   return details;
 }
@@ -213,7 +226,7 @@ function mountSkills(track, rows) {
   button.onclick = () => {
     paused = !paused;
     track.classList.toggle('marquee-paused', paused);
-    button.textContent = paused ? 'Lanjutkan animasi' : 'Jeda animasi';
+    uiText(button, paused ? 'Lanjutkan animasi' : 'Jeda animasi');
   };
   update();
   disposeMarquee = () => {
@@ -235,7 +248,7 @@ function skillGroups(rows) {
   }
   for (const [category, skills] of groups) {
     const group = element('section', 'skill-group');
-    group.append(element('h3', 'skill-group-title', category));
+    group.append(category === 'Lainnya' && !skills[0][0]?.trim() ? uiText(element('h3', 'skill-group-title'), category) : element('h3', 'skill-group-title', category));
     const cards = element('div', 'skill-group-cards');
     skills.forEach(row => cards.append(render('skills', row)));
     group.append(cards);
@@ -247,12 +260,13 @@ async function load(type, id) {
   const node = document.getElementById(id);
   if (!node) return;
   if (type === 'skills') disposeMarquee();
-  node.textContent = 'Memuat...';
+  uiText(node, 'Memuat...');
   try {
     const {header, rows} = await fetchSheet(sheetURL(type));
     const valid = rows.map((row, index) => ({row, index})).filter(({row}) => validRow(type, row));
+    delete node.dataset.i18n;
     node.replaceChildren();
-    if (!valid.length) { node.textContent = 'Belum ada data.'; return; }
+    if (!valid.length) { uiText(node, 'Belum ada data.'); return; }
     if (type === 'projects') {
       showProjects(node, header, rows);
     } else if (type === 'skills') {
@@ -264,6 +278,6 @@ async function load(type, id) {
     } else {
       for (const {row} of valid) node.append(render(type, row));
     }
-  } catch (_) { showRetry(node, () => load(type, id)); }
+  } catch (_) { delete node.dataset.i18n; showRetry(node, () => load(type, id)); }
 }
 [['projects','wadah-proyek'],['skills','wadah-skill'],['education','wadah-pendidikan'],['courses','wadah-course'],['experience','wadah-experience'],['achievements','wadah-achievement']].forEach(([type,id]) => load(type,id));

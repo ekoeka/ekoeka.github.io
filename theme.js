@@ -6,9 +6,10 @@
   function apply() {
     document.body.classList.toggle('dark-mode', dark);
     button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? 'Mode gelap aktif' : 'Mode gelap');
+    button.setAttribute('aria-label', typeof t === 'function' ? t(dark ? 'Mode gelap aktif' : 'Mode gelap') : (dark ? 'Mode gelap aktif' : 'Mode gelap'));
   }
   apply();
+  document.addEventListener?.('portfolio-language', apply);
   button.addEventListener('click', () => {
     dark = !dark;
     apply();

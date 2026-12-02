@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const {articleFromMarkdown, mediaURL} = require('../scripts/build-journal.cjs');
+const properties = '---\ntitle: Test\nsummary: Fixture\ndate: 2025-04-01\ncategory: FPGA\ntags: [VHDL]\n---\n';
+const article = articleFromMarkdown(properties + '## One\n## Two\n### Three\n<script>alert(1)</script>\n\n[x](javascript:alert(1))\n\n```js\nconst answer = 42;\n```\n', 'fixture');
+assert.equal(article.minutes, 1);
+assert.equal(article.headings.length, 3);
+assert.match(article.html, /id="section-3"/);
+assert.match(article.html, /&lt;script&gt;/);
+assert.doesNotMatch(article.html, /href="javascript:|<script>/);
+assert.match(article.html, /class="language-js"/);
+assert.equal(articleFromMarkdown('---\ndraft: true\n---\n', 'draft'), null);
+assert.throws(() => articleFromMarkdown(properties, '../outside'));
+assert.throws(() => articleFromMarkdown(properties.replace('2025-04-01', '2025-02-31'), 'date'));
+assert.equal(mediaURL('javascript:alert(1)'), '');
+assert.equal(mediaURL('https://user:pass@example.com/image.png'), '');
+assert.equal(mediaURL('/journal-assets/diagram.png'), '/journal-assets/diagram.png');
+console.log('Markdown safety, metadata, reading time and heading tests passed');

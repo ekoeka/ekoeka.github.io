@@ -113,7 +113,17 @@ h1,h2,h3,p { margin-top:0; }.hero-main h1 { margin:38px 0 20px; font-size:clamp(
 .credential .disclosure-body a,.credential .disclosure-body button { display:inline-block; margin:0 8px 8px 0; }
 .profile-contact { padding-bottom:40px; }
 .profile-contact a { margin-right:12px; }
-.main-nav a[aria-current="page"] { color:var(--accent); }
 .profile-photo { border-radius:12px; object-fit:cover; margin-bottom:20px; }
 .main-nav { flex-wrap:wrap; }
 .main-nav a[aria-current] { color:var(--accent); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.language-choice select { color:var(--text); background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:8px; }
+.journal-entry { max-width:75ch; margin:18px 0 50px; line-height:1.75; overflow-wrap:anywhere; }
+.journal-entry img { max-width:100%; height:auto; }
+.journal-entry .project-cover img { height:100%; }
+.journal-entry pre { overflow:auto; padding:16px; background:var(--surface-2); border:1px solid var(--line); }
+.journal-entry table { display:block; overflow:auto; border-collapse:collapse; }
+.journal-entry td,.journal-entry th { padding:8px; border:1px solid var(--line); }
+.journal-meta { color:var(--muted); font-size:.875rem; }
+.journal-card[hidden] { display:none; }
+#github-activity { padding-bottom:40px; }

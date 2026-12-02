@@ -10,9 +10,10 @@
 </head>
 <body class="has-social-sidebar">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
-    <nav class="main-nav" aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="#proyek">Proyek</a><a href="about.html">Tentang</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a></nav>
-    <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span> Tema</span></button>
+    <a class="brand" href="index.html" aria-label="Eka, beranda" data-i18n-aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama" data-i18n-aria-label="Navigasi utama"><a href="index.html" aria-current="page" data-i18n="Beranda">Beranda</a><a href="#proyek" data-i18n="Proyek">Proyek</a><a href="about.html" data-i18n="Tentang">Tentang</a><a href="#keahlian" data-i18n="Keahlian">Keahlian</a><a href="#perjalanan" data-i18n="Perjalanan">Perjalanan</a><a href="journal.html">Journal</a></nav>
+    <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" data-i18n-aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> <span data-i18n="Tema">Tema</span></button>
+    <label class="language-choice"><span class="sr-only">Bahasa / Language</span><select id="language-select"><option value="id">ID</option><option value="en">EN</option></select></label>
   </header>
 
   <main class="container-pusat">
@@ -20,8 +21,8 @@
       <div class="hero-main panel">
         <p class="eyebrow"><span class="accent-line"></span> ELECTRICAL ENGINEERING / PORTFOLIO</p>
         <h1 id="hero-title">Ideas into<br><em>working systems.</em></h1>
-        <p class="hero-intro">Halo, saya <strong>Eka</strong> — mahasiswa Teknik Elektro Telkom University yang mengeksplorasi perangkat, sistem cerdas, dan software.</p>
-        <a class="primary-link" href="#proyek">Jelajahi proyek <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        <p class="hero-intro"><span data-i18n="Halo, saya">Halo, saya</span> <strong>Eka</strong> <span data-i18n="— mahasiswa Teknik Elektro Telkom University yang mengeksplorasi perangkat, sistem cerdas, dan software.">— mahasiswa Teknik Elektro Telkom University yang mengeksplorasi perangkat, sistem cerdas, dan software.</span></p>
+        <a class="primary-link" href="#proyek"><span data-i18n="Jelajahi proyek">Jelajahi proyek</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         <div class="hero-foot"><span>ENGINEERING · COMPUTING · EXPLORATION</span><span>PORTFOLIO / EKA</span></div>
       </div>
       <aside class="hero-side panel" aria-label="Bidang fokus">
@@ -33,57 +34,63 @@
     </section>
 
     <section id="proyek" class="section-block" aria-labelledby="projects-title">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK / PROJECTS</p><h2 id="projects-title">Eksplorasi & proyek<span class="accent">.</span></h2></div><p>Ide, eksperimen, dan sistem yang terdokumentasi.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK / PROJECTS</p><h2 id="projects-title">Eksplorasi & proyek<span class="accent">.</span></h2></div><p data-i18n="Ide, eksperimen, dan sistem yang terdokumentasi.">Ide, eksperimen, dan sistem yang terdokumentasi.</p></div>
       <div class="project-controls" id="project-controls" hidden>
-        <label>Cari proyek <input id="project-search" type="search"></label>
-        <label>Kategori <select id="project-category"></select></label>
-        <label>Urutkan <select id="project-sort"><option value="">Prioritas</option><option value="date">Tanggal terbaru</option></select></label>
-        <button type="button" id="project-reset">Reset</button>
+        <label><span data-i18n="Cari proyek">Cari proyek</span> <input id="project-search" type="search"></label>
+        <label><span data-i18n="Kategori">Kategori</span> <select id="project-category"></select></label>
+        <label><span data-i18n="Urutkan">Urutkan</span> <select id="project-sort"><option value="" data-i18n="Prioritas">Prioritas</option><option value="date" data-i18n="Tanggal terbaru">Tanggal terbaru</option></select></label>
+        <button type="button" id="project-reset" data-i18n="Reset">Reset</button>
         <output id="project-count" aria-live="polite"></output>
       </div>
-      <div id="wadah-proyek" aria-live="polite" class="container-proyek">Memuat proyek...</div>
+      <div id="wadah-proyek" aria-live="polite" class="container-proyek" data-i18n="Memuat proyek...">Memuat proyek...</div>
     </section>
 
     <section id="keahlian" class="section-block" aria-labelledby="skills-title">
-      <div class="section-heading"><div><p class="eyebrow">TOOLS / CAPABILITIES</p><h2 id="skills-title">Keahlian teknis<span class="accent">.</span></h2></div><p>Perangkat dan keterampilan dalam proses belajar.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">TOOLS / CAPABILITIES</p><h2 id="skills-title"><span data-i18n="Keahlian teknis">Keahlian teknis</span><span class="accent">.</span></h2></div><p data-i18n="Perangkat dan keterampilan dalam proses belajar.">Perangkat dan keterampilan dalam proses belajar.</p></div>
       <div class="skill-wrapper panel">
-        <button type="button" class="skill-toggle" id="skills-toggle" aria-controls="wadah-skill" hidden>Jeda animasi</button>
-        <div id="skills-viewport" class="skills-viewport" tabindex="0" aria-label="Daftar keahlian"><div id="wadah-skill" aria-live="polite" class="skill-track">Memuat keahlian...</div></div>
+        <button type="button" class="skill-toggle" id="skills-toggle" aria-controls="wadah-skill" hidden data-i18n="Jeda animasi">Jeda animasi</button>
+        <div id="skills-viewport" class="skills-viewport" tabindex="0" aria-label="Daftar keahlian" data-i18n-aria-label="Daftar keahlian"><div id="wadah-skill" aria-live="polite" class="skill-track" data-i18n="Memuat keahlian...">Memuat keahlian...</div></div>
       </div>
     </section>
 
     <section id="perjalanan" class="section-block" aria-labelledby="journey-title">
-      <div class="section-heading"><div><p class="eyebrow">BACKGROUND / LEARNING</p><h2 id="journey-title">Perjalanan<span class="accent">.</span></h2></div><p>Pendidikan, pengalaman, dan hal-hal yang dipelajari.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">BACKGROUND / LEARNING</p><h2 id="journey-title"><span data-i18n="Perjalanan">Perjalanan</span><span class="accent">.</span></h2></div><p data-i18n="Pendidikan, pengalaman, dan hal-hal yang dipelajari.">Pendidikan, pengalaman, dan hal-hal yang dipelajari.</p></div>
       <div class="bento-grid">
-        <article class="kartu-info"><div class="card-label">EDUCATION <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><h3>Pendidikan</h3><div id="wadah-pendidikan" aria-live="polite">Memuat...</div></article>
-        <article class="kartu-info"><div class="card-label">EXPERIENCE <i class="fa-solid fa-briefcase" aria-hidden="true"></i></div><h3>Pengalaman</h3><div id="wadah-experience" aria-live="polite">Memuat...</div></article>
-        <article class="kartu-info"><div class="card-label">ACHIEVEMENTS <i class="fa-solid fa-trophy" aria-hidden="true"></i></div><h3>Prestasi</h3><div id="wadah-achievement" aria-live="polite">Memuat...</div></article>
-        <article class="kartu-info"><div class="card-label">CONTINUOUS LEARNING <i class="fa-solid fa-certificate" aria-hidden="true"></i></div><h3>Course & sertifikasi</h3><div id="wadah-course" aria-live="polite" class="course-grid">Memuat...</div></article>
+        <article class="kartu-info"><div class="card-label">EDUCATION <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><h3 data-i18n="Pendidikan">Pendidikan</h3><div id="wadah-pendidikan" aria-live="polite" data-i18n="Memuat...">Memuat...</div></article>
+        <article class="kartu-info"><div class="card-label">EXPERIENCE <i class="fa-solid fa-briefcase" aria-hidden="true"></i></div><h3 data-i18n="Pengalaman">Pengalaman</h3><div id="wadah-experience" aria-live="polite" data-i18n="Memuat...">Memuat...</div></article>
+        <article class="kartu-info"><div class="card-label">ACHIEVEMENTS <i class="fa-solid fa-trophy" aria-hidden="true"></i></div><h3 data-i18n="Prestasi">Prestasi</h3><div id="wadah-achievement" aria-live="polite" data-i18n="Memuat...">Memuat...</div></article>
+        <article class="kartu-info"><div class="card-label">CONTINUOUS LEARNING <i class="fa-solid fa-certificate" aria-hidden="true"></i></div><h3>Course & sertifikasi</h3><div id="wadah-course" aria-live="polite" class="course-grid" data-i18n="Memuat...">Memuat...</div></article>
       </div>
+    </section>
+    <section id="github-activity" class="section-block" aria-labelledby="github-activity-title">
+      <h2 id="github-activity-title">GitHub Activity</h2>
+      <p><a data-contact="github" href="https://github.com/ekoeka" data-i18n="Lihat profil GitHub" target="_blank" rel="noopener noreferrer">Lihat profil GitHub</a></p>
+      <div id="github-repositories" class="container-proyek" aria-live="polite"></div>
     </section>
   </main>
   <nav class="sosmed-container" aria-label="Media sosial dan kontak">
     <a data-contact="github" class="ikon-sosmed" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" data-i18n-aria-label="LinkedIn (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" data-i18n-aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
   </nav>
   <footer class="site-footer"><span>EK<span class="accent">.</span> / ENGINEERING PORTFOLIO</span><a hidden data-contact="cv" class="ikon-sosmed" aria-label="CV" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a><span>BUILT FOR EXPLORATION</span></footer>
-    <dialog id="image-lightbox" class="image-lightbox" aria-label="Penampil gambar proyek">
+    <dialog id="image-lightbox" class="image-lightbox" aria-label="Penampil gambar proyek" data-i18n-aria-label="Penampil gambar proyek">
         <div class="lightbox-toolbar">
             <span id="lightbox-position" aria-live="polite"></span>
-            <button id="lightbox-zoom-out" type="button" aria-label="Perkecil gambar">−</button>
-            <button id="lightbox-zoom-in" type="button" aria-label="Perbesar gambar">+</button>
-            <button id="lightbox-zoom-reset" type="button" aria-label="Reset zoom">100%</button>
-            <button id="lightbox-close" type="button" aria-label="Tutup penampil gambar">×</button>
+            <button id="lightbox-zoom-out" type="button" aria-label="Perkecil gambar" data-i18n-aria-label="Perkecil gambar">−</button>
+            <button id="lightbox-zoom-in" type="button" aria-label="Perbesar gambar" data-i18n-aria-label="Perbesar gambar">+</button>
+            <button id="lightbox-zoom-reset" type="button" aria-label="Reset zoom" data-i18n-aria-label="Reset zoom">100%</button>
+            <button id="lightbox-close" type="button" aria-label="Tutup penampil gambar" data-i18n-aria-label="Tutup penampil gambar">×</button>
         </div>
-        <button id="lightbox-prev" class="lightbox-arrow lightbox-prev" type="button" aria-label="Gambar sebelumnya">‹</button>
+        <button id="lightbox-prev" class="lightbox-arrow lightbox-prev" type="button" aria-label="Gambar sebelumnya" data-i18n-aria-label="Gambar sebelumnya">‹</button>
         <div id="lightbox-stage" class="lightbox-stage">
             <img id="lightbox-image" alt="" hidden>
-            <p id="lightbox-error" role="status" hidden>Gambar tidak tersedia.</p>
+            <p id="lightbox-error" role="status" hidden data-i18n="Gambar tidak tersedia.">Gambar tidak tersedia.</p>
         </div>
-        <button id="lightbox-next" class="lightbox-arrow lightbox-next" type="button" aria-label="Gambar berikutnya">›</button>
+        <button id="lightbox-next" class="lightbox-arrow lightbox-next" type="button" aria-label="Gambar berikutnya" data-i18n-aria-label="Gambar berikutnya">›</button>
     </dialog>
   <script src="lightbox.js"></script>
-  <script src="theme.js"></script><script src="data.js"></script><script src="contacts.js"></script><script src="ui.js"></script><script src="index.js"></script>
+  <script src="i18n.js"></script><script src="theme.js"></script><script src="data.js"></script><script src="contacts.js"></script><script src="ui.js"></script><script src="index.js"></script>
+  <script src="github-activity.js"></script>
 </body>
 </html>

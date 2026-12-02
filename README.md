@@ -17,3 +17,5 @@ Tes browser galeri dengan Chromium Headless Shell: `node tests/browser-gallery.t
 Showcase mendukung cover, pencarian, filter kategori, urutan tanggal, dan status dari kolom opsional. Gunakan `CHROMIUM_BIN=/usr/bin/chromium node tests/browser-gallery.test.js` jika executable Headless Shell bawaan tidak tersedia.
 
 Halaman About menggunakan sorotan dari sheet proyek dan pendidikan. Sertifikasi dengan gambar memakai lightbox yang sama dengan galeri proyek. CV, email, profil tambahan, dan foto menerima konfigurasi yang terverifikasi.
+
+Untuk pengembangan V3, gunakan `npm ci`, `npm run build`, dan `npm test`. Build menerbitkan indeks dan halaman Journal dari Markdown lokal serta memperbarui sitemap. GitHub Pages menyajikan hasil statis yang sudah di-commit. Jalankan server lokal pada port 8123 dan `node tests/browser-home.test.cjs` untuk browser homepage, Experience, Skills, Projects, About, sertifikat dan bahasa. `PORTFOLIO_TEST_URL` dan `CHROMIUM_BIN` dapat disetel sesuai lingkungan.

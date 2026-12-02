@@ -14,8 +14,8 @@ function renderTags(container, value) {
 }
 
 function showRetry(container, retry, prefix = 'Data gagal dimuat. ') {
-  const button = element('button', '', 'Coba lagi');
+  const button = uiText(element('button'), 'Coba lagi');
   button.type = 'button';
   button.onclick = retry;
-  container.replaceChildren(document.createTextNode(prefix), button);
+  container.replaceChildren(uiText(element('span'), prefix), button);
 }

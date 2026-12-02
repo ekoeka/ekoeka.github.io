@@ -15,7 +15,7 @@ function renderGallery(images, title) {
   const step = () => track.firstElementChild ? track.firstElementChild.offsetHeight + 14 : 0;
 
   function updateToggle() {
-    toggle.setAttribute('aria-label', paused ? 'Lanjutkan putar otomatis' : 'Jeda putar otomatis');
+    toggle.setAttribute('aria-label', t(paused ? 'Lanjutkan putar otomatis' : 'Jeda putar otomatis'));
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.hidden = reduced.matches;
   }
@@ -28,13 +28,13 @@ function renderGallery(images, title) {
   function slot(index, order) {
     const button = element('button', 'gallery-slide');
     const img = element('img');
-    const fallback = element('span', 'gallery-image-placeholder', 'Gambar tidak tersedia');
+    const fallback = uiText(element('span', 'gallery-image-placeholder'), 'Gambar tidak tersedia');
     button.type = 'button';
     button.dataset.index = String(index);
     button.dataset.order = String(order);
-    button.setAttribute('aria-label', `Gambar ${index + 1} dari ${count}${order === 0 ? ', buka gambar utama' : ', tampilkan sebagai gambar utama'}`);
+    button.setAttribute('aria-label', `${t("Gambar")} ${index + 1} ${t("dari")} ${count}${t(order === 0 ? ", buka gambar utama" : ", tampilkan sebagai gambar utama")}`);
     button.setAttribute('aria-pressed', String(order === 0));
-    img.alt = `${title} — gambar ${index + 1}`;
+    img.alt = `${title} — ${t("Gambar")} ${index + 1}`;
     img.loading = order < visibleCount() ? 'eager' : 'lazy';
     img.onerror = () => { img.hidden = true; fallback.hidden = false; };
     fallback.hidden = true;
@@ -100,6 +100,7 @@ function renderGallery(images, title) {
   root.addEventListener('mouseenter', onEnter); root.addEventListener('mouseleave', onLeave);
   root.addEventListener('focusin', onFocus); root.addEventListener('focusout', onBlur);
   document.addEventListener('visibilitychange', onVisibility);
+  document.addEventListener('portfolio-language', onSettings);
   mobile.addEventListener('change', onSettings); reduced.addEventListener('change', onSettings);
   disposeGallery = () => {
     destroyed = true; clearTimeout(timer); clearTimeout(animationTimer); clearTimeout(interactionTimer);
@@ -108,6 +109,7 @@ function renderGallery(images, title) {
     root.removeEventListener('mouseenter', onEnter); root.removeEventListener('mouseleave', onLeave);
     root.removeEventListener('focusin', onFocus); root.removeEventListener('focusout', onBlur);
     document.removeEventListener('visibilitychange', onVisibility);
+    document.removeEventListener('portfolio-language', onSettings);
     mobile.removeEventListener('change', onSettings); reduced.removeEventListener('change', onSettings);
   };
   const galleryLightbox = createImageLightbox(images, title, schedule);
@@ -115,24 +117,25 @@ function renderGallery(images, title) {
 }
 async function loadDetail() {
   const title = byId('judul'), description = byId('deskripsi');
-  title.textContent = 'Memuat...'; description.replaceChildren(); byId('tanggal').textContent = '';
+  uiText(title, 'Memuat...'); description.replaceChildren(); byId('tanggal').textContent = '';
   const params = new URLSearchParams(location.search), id = params.get('id');
-  if (!params.has('pid') && !params.has('project') && !/^(0|[1-9]\d*)$/.test(id || '')) { title.textContent = 'ID proyek tidak valid.'; return; }
+  if (!params.has('pid') && !params.has('project') && !/^(0|[1-9]\d*)$/.test(id || '')) { uiText(title, 'ID proyek tidak valid.'); return; }
   try {
     const {header, rows} = await fetchSheet(sheetURL('projects'));
     const projects = projectRecords(header, rows);
-    if (!projects.length) { title.textContent = 'Belum ada proyek.'; return; }
+    if (!projects.length) { uiText(title, 'Belum ada proyek.'); return; }
     const project = resolveProject(params, projects, rows);
-    if (!project) { title.textContent = 'Proyek tidak ditemukan atau telah berubah.'; return; }
+    if (!project) { uiText(title, 'Proyek tidak ditemukan atau telah berubah.'); return; }
     const c = project.row;
-    title.textContent = c[0];
-    description.textContent = c[2] || '';
+    delete title.dataset.i18n;
+    bilingualContent(title, c[0], project.optional('English Title'));
+    bilingualContent(description, c[2] || '', project.optional('English Description'));
     byId('tanggal').textContent = c[5] ? '📅 ' + c[5] : '';
     byId('project-status').textContent = project.status;
     byId('project-status').hidden = !project.status;
     renderTags(byId('tags'), c[6]);
     renderGallery(project.images, c[0]);
     [[4,'btn-github'],[7,'btn-youtube'],[8,'btn-jurnal']].forEach(([column,button]) => { const url = safeURL(c[column]); if (url) { byId(button).href = url; byId(button).style.display = 'block'; } });
-  } catch (_) { title.textContent = 'Data gagal dimuat.'; showRetry(description, loadDetail, ''); }
+  } catch (_) { uiText(title, 'Data gagal dimuat.'); showRetry(description, loadDetail, ''); }
 }
 loadDetail();

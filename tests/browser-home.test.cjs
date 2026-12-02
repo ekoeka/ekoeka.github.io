@@ -5,11 +5,15 @@ const assert=require('node:assert/strict');
  try {
  const page=await browser.newPage();
  let skills=1;
+ const consoleErrors = [];
+ page.on('pageerror', error => consoleErrors.push(error.message));
+ await page.route('https://api.github.com/**',r=>r.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'{}'}));
  await page.route('https://docs.google.com/**',r=>{
  const id=new URL(r.request().url()).searchParams.get('gid');
- const csv=id==='1750646490' ? 'Kategori,Nama,Level,Ikon\n'+Array.from({length:skills},(_,i)=>`Embedded,Skill ${i+1},88,fa-solid fa-code\n`).join('') : id==='749679957' ? 'Posisi,Instansi,Tahun,Deskripsi\nContoh fixture,Instansi fixture,2025,Deskripsi fixture\n' : id==='1569371373' ? 'title,issuer,logo,Certificate Image,Credential URL\nFixture course,Fixture issuer,,https://example.com/cert.svg,https://example.com/verify\n' : id==='0' ? 'title,summary,description,images,github,date,tags,youtube,journal,Project ID,Cover Image,Category,Technologies,Status\nAlpha,Example,Description,,,,Tag,,,alpha,,Electronics,KiCad,Prototype\nBeta,Example,Detail,,,2025-02,Tag,,,beta,,Software,Node,Unknown\n' : 'header\n';
+ const csv=id==='1750646490' ? 'Kategori,Nama,Level,Ikon\n'+Array.from({length:skills},(_,i)=>`Embedded,Skill ${i+1},88,fa-solid fa-code\n`).join('') : id==='749679957' ? 'Posisi,Instansi,Tahun,Deskripsi\nContoh fixture,Instansi fixture,2025,Deskripsi fixture\n' : id==='1569371373' ? 'title,issuer,logo,Certificate Image,Credential URL\nFixture course,Fixture issuer,,https://example.com/cert.svg,https://example.com/verify\n' : id==='0' ? 'title,summary,description,images,github,date,tags,youtube,journal,Project ID,Cover Image,Category,Technologies,Status,English Title,English Description\nAlpha,Example,Description,https://example.com/cert.svg,,,Tag,,,alpha,https://example.com/broken.svg,Electronics,KiCad,Prototype,English Alpha,English Detail\nBeta,Example,Detail,,,2025-02,Tag,,,beta,,Software,Node,Unknown,,\n' : 'header\n';
  return r.fulfill({body:csv,headers:{'access-control-allow-origin':'*'}});
  });
+ await page.route('https://example.com/broken.svg',r=>r.fulfill({status:404}));
  await page.route('https://example.com/cert.svg',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="navy"/></svg>'}));
  for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[768,1024],[390,844],[360,800]]) {
  await page.setViewportSize({width,height});
@@ -48,6 +52,9 @@ const assert=require('node:assert/strict');
  await page.waitForFunction(()=>document.querySelectorAll('.kartu-proyek').length===1);
  assert.equal(await page.locator('.tombol-buka').getAttribute('href'),'detail.html?pid=alpha');
  assert.equal(await page.locator('.project-status').textContent(),'Prototype');
+ const cover=page.locator('.project-cover img');
+ await cover.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('.project-cover img')?.naturalWidth===200);
  await search.fill('missing');
  assert.match(await page.locator('#wadah-proyek').textContent(),/Tidak ada/);
  await page.locator('#project-reset').click();
@@ -71,6 +78,39 @@ const assert=require('node:assert/strict');
  await page.waitForSelector('.project-cover');
  assert.equal(await page.locator('.profile-contact [data-contact="github"]').getAttribute('href'),'https://github.com/ekoeka');
  assert.equal(await page.locator('.profile-contact [data-contact="cv"]').isVisible(),false);
+ await page.locator('#language-select').selectOption('en');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ assert.equal(await page.locator('.kartu-proyek h3').first().textContent(),'English Alpha');
+ const translatedLink=page.locator('.tombol-buka').first();
+ assert.equal(await translatedLink.getAttribute('href'),'detail.html?pid=alpha');
+ await translatedLink.click();
+ await page.waitForSelector('#judul:text("English Alpha")');
+ assert.equal(await page.locator('#deskripsi').textContent(),'English Detail');
+ if(process.env.FINAL_SHOTS){
+ await page.setViewportSize({width:1440,height:900});
+ await page.screenshot({path:process.env.FINAL_SHOTS+'/detail-fixture.png',fullPage:true});
+ }
+ await page.getByRole('link',{name:'Journal',exact:true}).click();
+ await page.waitForFunction(()=>document.documentElement.lang==='en');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ if(process.env.JOURNAL_FIXTURE){
+ await page.locator('#journal-search').fill('FPGA');
+ assert.equal(await page.locator('.journal-card:visible').count(),1);
+ await page.locator('.journal-card:visible h2 a').click();
+ await page.waitForSelector('.journal-entry');
+ assert.equal(await page.locator('.journal-entry pre').count(),1);
+ assert.equal(await page.locator('.journal-entry nav a').count(),3);
+ }else {
+ assert.equal(await page.locator('#journal-empty').textContent(),'No articles yet.');
+ if(process.env.FINAL_SHOTS) await page.screenshot({path:process.env.FINAL_SHOTS+'/journal.png',fullPage:true});
+ }
+ await page.getByRole('link',{name:'Home',exact:true}).click();
+ await page.locator('#github-activity').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#github-repositories').textContent==='Could not load repositories.');
+ assert.equal(await page.locator('#github-activity a').getAttribute('href'),'https://github.com/ekoeka');
+ await page.locator('#language-select').selectOption('id');
+ await page.getByRole('link',{name:'Tentang',exact:true}).click();
+ assert.deepEqual(consoleErrors,[]);
  if(process.env.ABOUT_SHOTS){
  await page.setViewportSize({width:1440,height:900});
  await page.screenshot({path:process.env.ABOUT_SHOTS+'/about-fixture.png',fullPage:true});

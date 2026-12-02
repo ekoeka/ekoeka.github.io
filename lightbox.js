@@ -22,7 +22,7 @@ function createImageLightbox(images, title, onStateChange = () => {}) {
     lightboxPosition.textContent = `${lightboxIndex + 1} / ${count}`;
     previous.hidden = next.hidden = count < 2;
     lightboxImg.hidden = true; lightboxError.hidden = true;
-    lightboxImg.alt = `${title} — gambar ${lightboxIndex + 1} dari ${count}`;
+    lightboxImg.alt = `${title} — ${t("Gambar")} ${lightboxIndex + 1} ${t("dari")} ${count}`;
     lightboxImg.onload = () => { fitLightboxImage(); lightboxImg.hidden = false; };
     lightboxImg.onerror = () => { lightboxImg.hidden = true; lightboxError.hidden = false; };
     lightboxImg.src = images[lightboxIndex];
