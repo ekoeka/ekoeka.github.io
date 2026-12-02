@@ -11,7 +11,7 @@
 <body class="has-social-sidebar">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
-    <nav class="main-nav" aria-label="Navigasi utama"><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a></nav>
+    <nav class="main-nav" aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="#proyek">Proyek</a><a href="about.html">Tentang</a><a href="#keahlian">Keahlian</a><a href="#perjalanan">Perjalanan</a></nav>
     <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span> Tema</span></button>
   </header>
 
@@ -68,6 +68,22 @@
     <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
   </nav>
   <footer class="site-footer"><span>EK<span class="accent">.</span> / ENGINEERING PORTFOLIO</span><a hidden data-contact="cv" class="ikon-sosmed" aria-label="CV" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a><span>BUILT FOR EXPLORATION</span></footer>
+    <dialog id="image-lightbox" class="image-lightbox" aria-label="Penampil gambar proyek">
+        <div class="lightbox-toolbar">
+            <span id="lightbox-position" aria-live="polite"></span>
+            <button id="lightbox-zoom-out" type="button" aria-label="Perkecil gambar">−</button>
+            <button id="lightbox-zoom-in" type="button" aria-label="Perbesar gambar">+</button>
+            <button id="lightbox-zoom-reset" type="button" aria-label="Reset zoom">100%</button>
+            <button id="lightbox-close" type="button" aria-label="Tutup penampil gambar">×</button>
+        </div>
+        <button id="lightbox-prev" class="lightbox-arrow lightbox-prev" type="button" aria-label="Gambar sebelumnya">‹</button>
+        <div id="lightbox-stage" class="lightbox-stage">
+            <img id="lightbox-image" alt="" hidden>
+            <p id="lightbox-error" role="status" hidden>Gambar tidak tersedia.</p>
+        </div>
+        <button id="lightbox-next" class="lightbox-arrow lightbox-next" type="button" aria-label="Gambar berikutnya">›</button>
+    </dialog>
+  <script src="lightbox.js"></script>
   <script src="theme.js"></script><script src="data.js"></script><script src="contacts.js"></script><script src="ui.js"></script><script src="index.js"></script>
 </body>
 </html>

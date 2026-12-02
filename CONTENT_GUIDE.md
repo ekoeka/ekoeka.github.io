@@ -44,3 +44,7 @@ Tambahkan header opsional setelah kolom lama: Logo (URL atau domain), Responsibi
 ## Ekstensi proyek V3
 
 Tambahkan sesudah sembilan kolom lama: Project ID (unik dan permanen), Cover Image (URL), Category (pisahkan dengan `|`), Technologies (teks), dan Status (Completed, In Progress, Prototype, Research, Concept, Archived). Kategori lama tetap tag dan dipakai sebagai fallback filter. Tanggal urut sebaiknya YYYY-MM-DD. URL `?pid=` mengikuti ID, dan URL lama tetap didukung dengan batasan sebelumnya.
+
+## Sertifikasi, foto, dan CV
+
+Tambahkan Issue Date, Credential ID, Credential URL, Certificate Image, dan Description setelah kolom lama Courses atau Achievements. Achievements juga menerima Logo (URL atau domain). Periksa izin publikasi ID dan gambar sebelum mengisi. Isi URL foto publik yang dikonfirmasi di `profile.js`. Di `contacts.js`, isi `email` dengan satu alamat publik, `professional` dengan URL profil, `cv` dengan URL atau path PDF lokal, dan `cvDownload` jika penyedia memiliki URL unduhan langsung. Pengaturan kosong mengikuti tampilan bawaan.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Eka — Engineering Portfolio</title>
+  <meta name="description" content="Profil teknik, pendidikan, proyek, dan kontak Eka.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="has-social-sidebar">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Eka, beranda"><span class="brand-mark">E<span>.</span></span><span>EKA <small>ENGINEERING PORTFOLIO</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="index.html#proyek">Proyek</a><a href="about.html" aria-current="page">Tentang</a><a href="index.html#keahlian">Keahlian</a><a href="index.html#perjalanan">Perjalanan</a></nav>
+    <button type="button" id="theme-toggle" class="tombol-floating" aria-label="Mode gelap" aria-pressed="true"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span> Tema</span></button>
+  </header>
+  <main class="container-pusat">
+    <section class="hero-main panel" aria-labelledby="about-title">
+      <img id="profile-photo" class="profile-photo" alt="Foto Eka" width="128" height="128" hidden>
+      <h1 id="about-title">Tentang Eka</h1>
+      <p class="hero-intro">Saya mahasiswa Teknik Elektro Telkom University. Bidang yang saya eksplorasi meliputi embedded systems, IoT, FPGA, AI, computer vision, elektronika, sistem kontrol, pengembangan software, Linux, dan system engineering.</p>
+    </section>
+    <section class="section-block" aria-labelledby="education-title"><h2 id="education-title">Pendidikan</h2><div id="wadah-pendidikan" aria-live="polite">Memuat…</div></section>
+    <section class="section-block" aria-labelledby="highlights-title"><h2 id="highlights-title">Sorotan proyek</h2><div id="wadah-proyek" class="container-proyek" aria-live="polite">Memuat…</div></section>
+    <section class="section-block profile-contact" id="kontak" aria-labelledby="contact-title">
+      <h2 id="contact-title">Kontak &amp; CV</h2>
+      <a data-contact="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a data-contact="linkedin" hidden target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a data-contact="contact" hidden>Email</a>
+      <a data-contact="professional" hidden target="_blank" rel="noopener noreferrer">Profil profesional</a>
+      <a data-contact="cv" hidden target="_blank" rel="noopener noreferrer">Lihat CV</a>
+      <a data-contact="cvDownload" hidden>Unduh CV</a>
+    </section>
+  </main>
+  <nav class="sosmed-container" aria-label="Media sosial dan kontak">
+    <a data-contact="github" class="ikon-sosmed" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    <a data-contact="linkedin" class="ikon-sosmed" aria-label="LinkedIn (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+    <a data-contact="contact" class="ikon-sosmed" aria-label="Email (belum tersedia)" aria-disabled="true" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+  </nav>
+  <script src="theme.js"></script><script src="data.js"></script><script src="contacts.js"></script><script src="ui.js"></script><script src="index.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

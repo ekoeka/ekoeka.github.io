@@ -16,8 +16,12 @@ function render(type, c) {
     holder.append(icon);
     n.append(holder, element('span', 'skill-name', c[1]));
   }
-  if (type === 'education' || type === 'courses') { n = element('div', type === 'courses' ? 'item-course' : 'timeline-item'); const content = element('div'); if (type === 'education') { content.append(element('small','',c[0]),element('br'),element('b','',c[1]),element('br'),element('span','',c[2])); n.append(logo(c[3]),content); } else if (type === 'courses') { content.append(element('b','',c[0]),element('br'),element('span','',c[1])); n.append(logo(c[2]),content); } }
-  if (type === 'achievements') { n = element('div','timeline-item'); n.append(element('b','',c[0]),element('br'),element('small','',`${c[1] || ''} (${c[2] || ''})`),element('br'),external(c[3],'Lihat Bukti ↗')); }
+  if (type === 'education') {
+    n = element('div', 'timeline-item');
+    const content = element('div');
+    content.append(element('small', '', c[0]), element('br'), element('b', '', c[1]), element('br'), element('span', '', c[2]));
+    n.append(logo(c[3]), content);
+  }
   return n;
 }
 function renderProject(project, href) {
@@ -56,6 +60,10 @@ function showProjects(node, header, rows) {
   const defaultOrder = (a, b) => projectPriority(a.project.row[0]) - projectPriority(b.project.row[0]) || a.project.index - b.project.index;
   cards.sort(defaultOrder);
   const controls = document.getElementById('project-controls');
+  if (!controls) {
+    node.replaceChildren(...cards.slice(0, 3).map(item => item.card));
+    return;
+  }
   const search = document.getElementById('project-search');
   const category = document.getElementById('project-category');
   const sort = document.getElementById('project-sort');
@@ -100,6 +108,51 @@ function projectPriority(title) {
   const rank = patterns.findIndex(pattern => pattern.test(name));
   return rank < 0 ? patterns.length : rank;
 }
+let credentialViewer;
+function renderCredential(type, row, header) {
+  const course = type === 'courses';
+  const optional = optionalColumns(header, course ? 3 : 4);
+  const details = element('details', (course ? 'item-course' : 'timeline-item') + ' disclosure credential');
+  const summary = element('summary');
+  const heading = element('span', 'disclosure-heading');
+  heading.append(element('b', '', row[0]));
+  if (row[1]) heading.append(element('span', '', row[1]));
+  const date = optional(row, 'Issue Date') || (course ? '' : row[2]);
+  if (date) heading.append(element('small', '', date));
+  const image = safeURL(optional(row, 'Certificate Image'));
+  const verification = safeURL(optional(row, 'Credential URL'));
+  const description = optional(row, 'Description');
+  const id = optional(row, 'Credential ID');
+  const evidence = course ? '' : safeURL(row[3]);
+  const orgLogo = logo(course ? row[2] : optional(row, 'Logo'));
+  summary.append(orgLogo, heading);
+  if (!description && !image && !verification && !id && !evidence) {
+    const item = element('div', course ? 'item-course' : 'timeline-item');
+    item.append(orgLogo, heading);
+    return item;
+  }
+  const chevron = element('span', 'disclosure-chevron', '⌄');
+  chevron.setAttribute('aria-hidden', 'true');
+  summary.append(chevron);
+  const body = element('div', 'disclosure-body');
+  if (description) body.append(element('p', '', description));
+  if (id) body.append(element('p', '', 'ID kredensial: ' + id));
+  if (evidence) body.append(external(evidence, 'Lihat bukti'));
+  if (verification && verification !== evidence) body.append(external(verification, 'Verifikasi kredensial'));
+  if (image) {
+    const open = element('button', 'skill-toggle', 'Lihat sertifikat');
+    open.type = 'button';
+    open.onclick = () => {
+      credentialViewer?.dispose();
+      credentialViewer = createImageLightbox([image], row[0]);
+      credentialViewer.open(0);
+    };
+    body.append(open);
+  }
+  details.append(summary, body);
+  return details;
+}
+
 function renderExperience(row, header) {
   const live = ['posisi', 'instansi', 'tahun', 'deskripsi'].every((name, i) => header[i]?.trim().toLowerCase() === name);
   const extra = optionalColumns(header, live ? 4 : 5);
@@ -192,6 +245,7 @@ function skillGroups(rows) {
 }
 async function load(type, id) {
   const node = document.getElementById(id);
+  if (!node) return;
   if (type === 'skills') disposeMarquee();
   node.textContent = 'Memuat...';
   try {
@@ -205,6 +259,8 @@ async function load(type, id) {
       mountSkills(node, valid);
     } else if (type === 'experience') {
       for (const {row} of valid) node.append(renderExperience(row, header));
+    } else if (type === 'courses' || type === 'achievements') {
+      for (const {row} of valid) node.append(renderCredential(type, row, header));
     } else {
       for (const {row} of valid) node.append(render(type, row));
     }

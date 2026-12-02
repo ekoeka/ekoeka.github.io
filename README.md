@@ -15,3 +15,5 @@ Aset eksternal mencakup Google Sheets, Font Awesome dari cdnjs, serta favicon Go
 Tes browser galeri dengan Chromium Headless Shell: `node tests/browser-gallery.test.js`. Fixture dibuat sementara oleh server tes tanpa mengubah Google Sheets.
 
 Showcase mendukung cover, pencarian, filter kategori, urutan tanggal, dan status dari kolom opsional. Gunakan `CHROMIUM_BIN=/usr/bin/chromium node tests/browser-gallery.test.js` jika executable Headless Shell bawaan tidak tersedia.
+
+Halaman About menggunakan sorotan dari sheet proyek dan pendidikan. Sertifikasi dengan gambar memakai lightbox yang sama dengan galeri proyek. CV, email, profil tambahan, dan foto menerima konfigurasi yang terverifikasi.

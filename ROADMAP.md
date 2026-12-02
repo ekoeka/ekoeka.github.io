@@ -8,6 +8,10 @@
 
 - Cover proyek, pencarian dan filter lokal, sortir, status, serta ID opsional tersedia.
 
+## V3 · 04D–04F
+
+- Kartu kredensial, lightbox bersama, About, serta konfigurasi foto, CV dan kontak tersedia.
+
 ## Phase 01 — Foundation Improvement (selesai secara lokal)
 
 - Parser CSV bersama menangani field berpetik, koma, kutip ganda, multiline, BOM, CRLF, dan menolak CSV yang tidak valid.
